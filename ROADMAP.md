@@ -68,3 +68,21 @@ Amazon, Google, Meta, Dell, Oracle, Zara) or investing (Buffett).
 So: keep fixed-price work as *research funding*, and make the website sell
 **products, licences and equity** — the API (£9–99/mo), LitSim licences, then
 the IP that the research produces. Time buys the lab; equity is the wealth.
+
+## Progress (18 Nov 2026)
+
+M1 siteqa (done, runs before every deploy), M2 research.js (done, committed
+01630cc), M3 benchmark.js + data/results.json (done, 0dc170c), M6 writing.js +
+KaTeX (done, 3612f10 — repurposed to technical notes per Vijay: no papers yet).
+Now building M4 robots3d, then M7 offer; M5 playground last, timeboxed.
+
+### M4 robots3d — tiny modules, each with its own test
+
+1. `tools/export_scene.py` → `data/robots.json` — walk LitSim's compiled model,
+   read each geom's world pose/size/colour after `mj_forward`, emit primitives
+   only. Check: `tests/test_export_scene.py` on the pure `geom_record()`.
+2. `js/robots3d.js` — `buildScene(json)` → array of mesh specs + a small three.js
+   renderer with orbit + auto-rotate. Check: `tests/robots3d.test.js` asserts a
+   capsule/box/cylinder/sphere become finite, non-undefined meshes.
+3. Integrate a `#viewer` section in `index.html` + CSS. Check: headless browser,
+   fresh port, `look` at a screenshot — geometry visible, no `undefined`/errors.

@@ -75,6 +75,7 @@
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#showcase" class="nav-link">Work</a></li>
                 <li><a href="#benchmark" class="nav-link">Benchmarks</a></li>
+                <li><a href="#viewer" class="nav-link">Robots</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
                 <li><a href="#pricing" class="nav-link">Pricing</a></li>
                 <li><a href="#api" class="nav-link">API</a></li>
@@ -270,6 +271,20 @@
             <h3 class="section-label" style="margin-top:2.5rem">Simulation speed</h3>
             <div id="bench-speed"></div>
             <p class="bench-stamp" id="bench-stamp"></p>
+        </div>
+    </section>
+
+    <!-- 3D robot viewer -->
+    <section class="section viewer" id="viewer">
+        <div class="container">
+            <h3 class="section-label">See it in 3D</h3>
+            <h2 class="section-title">The robots themselves</h2>
+            <p class="section-lead">These are LitSim's own models, drawn live in your browser — the same geometry the simulations above run on, exported straight from the MJCF (no art files). Drag to orbit, scroll to zoom. Pick a robot:</p>
+            <div class="viewer-tabs" id="viewer-tabs"></div>
+            <div class="viewer-stage" id="viewer-canvas">
+                <p class="viewer-fallback">Loading 3D view… if this stays, your browser or network blocked the 3D library — the numbers above stand on their own.</p>
+            </div>
+            <p class="viewer-caption" id="viewer-caption"></p>
         </div>
     </section>
 
@@ -714,9 +729,13 @@ curl -X POST https://api.vijay-v-scientific.com/qr/generate \
     <script>emailjs.init({ publicKey: "7b1wBp8iwugrGESbQ" });</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
     <script src="js/benchmark.js"></script>
     <script src="js/research.js"></script>
     <script src="js/writing.js"></script>
+    <script src="js/robots3d-spec.js"></script>
+    <script src="js/robots3d-viewer.js"></script>
+    <script src="js/robots3d.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
