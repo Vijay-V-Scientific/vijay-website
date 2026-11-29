@@ -1487,3 +1487,49 @@ a {
     font-size: 0.8rem;
     color: var(--text-muted);
 }
+
+/* ===== Technical notes ===== */
+.notes-list {
+    display: grid;
+    gap: 1.5rem;
+}
+.note {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+}
+.note-when {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent-secondary);
+}
+.note-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0.35rem 0 0.6rem;
+}
+.note-lead {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+}
+.note-body {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+.note-body .katex-display {
+    margin: 1.1rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.3rem 0;
+}
+.note-body .katex { color: var(--text-primary); font-size: 1.02em; }
+@media (max-width: 640px) {
+    .note { padding: 1.25rem; }
+}

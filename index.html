@@ -32,6 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
 
     <!-- Structured data: who + what's for sale (rich search results) -->
     <script type="application/ld+json">
@@ -589,6 +590,18 @@ curl -X POST https://api.vijay-v-scientific.com/qr/generate \
         </div>
     </section>
 
+    <!-- Technical notes -->
+    <section class="section notes" id="notes">
+        <div class="container">
+            <h3 class="section-label">Technical Notes</h3>
+            <h2 class="section-title">How the results above actually work</h2>
+            <p class="section-lead">Short write-ups of the methods this work runs on — the small details that decide whether a controller survives contact with real hardware.</p>
+            <div class="notes-list" id="notes-list">
+                <p class="note-lead">Loading notes…</p>
+            </div>
+        </div>
+    </section>
+
     <!-- How it works / guarantee / FAQ -->
     <section class="section process" id="process">
         <div class="container">
@@ -700,8 +713,10 @@ curl -X POST https://api.vijay-v-scientific.com/qr/generate \
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>emailjs.init({ publicKey: "7b1wBp8iwugrGESbQ" });</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
     <script src="js/benchmark.js"></script>
     <script src="js/research.js"></script>
+    <script src="js/writing.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
