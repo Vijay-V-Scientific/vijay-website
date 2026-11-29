@@ -1439,3 +1439,51 @@ a {
     margin-top: 0.5rem;
 }
 .bench-fallback { color: var(--text-secondary); }
+
+/* ===== Open-source GitHub feed ===== */
+.gh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.gh-card {
+    display: block;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.3s;
+}
+.gh-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    background: rgba(99, 102, 241, 0.06);
+}
+.gh-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--accent-light);
+    margin-bottom: 0.4rem;
+}
+.gh-desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 0.7rem;
+}
+.gh-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+.gh-dot { opacity: 0.5; }
+.gh-stars { color: #f0b90b; }
+.gh-stamp {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}

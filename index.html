@@ -575,6 +575,20 @@ curl -X POST https://api.vijay-v-scientific.com/qr/generate \
             </div>
         </div>
     </section>
+
+    <!-- Open source on GitHub -->
+    <section class="section oss" id="oss">
+        <div class="container">
+            <h3 class="section-label">Open Source</h3>
+            <h2 class="section-title">What's on my GitHub</h2>
+            <p class="section-lead">A live view of the public work at <a href="https://github.com/Vijay-V-Scientific" target="_blank" rel="noopener">github.com/Vijay-V-Scientific</a>. It reads straight from the GitHub API; if the API can't be reached it shows a recent snapshot instead.</p>
+            <div class="gh-grid" id="gh-repos">
+                <p class="gh-desc">Loading repositories…</p>
+            </div>
+            <p class="gh-stamp" id="gh-stamp"></p>
+        </div>
+    </section>
+
     <!-- How it works / guarantee / FAQ -->
     <section class="section process" id="process">
         <div class="container">
@@ -687,6 +701,7 @@ curl -X POST https://api.vijay-v-scientific.com/qr/generate \
     <script>emailjs.init({ publicKey: "7b1wBp8iwugrGESbQ" });</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="js/benchmark.js"></script>
+    <script src="js/research.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
