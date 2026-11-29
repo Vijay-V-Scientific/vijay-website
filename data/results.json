@@ -1,0 +1,175 @@
+{
+  "generated_utc": "2026-11-29T00:55:36Z",
+  "engine": "LitSim",
+  "runtime_seconds": 38.1,
+  "step_rate": [
+    {
+      "robot": "cartpole",
+      "dof": 2,
+      "actuators": 1,
+      "realtime_factor": 8125,
+      "steps_per_sec": 812468,
+      "rss_mib_after": 99
+    },
+    {
+      "robot": "arm",
+      "dof": 3,
+      "actuators": 3,
+      "realtime_factor": 1126,
+      "steps_per_sec": 562877,
+      "rss_mib_after": 100
+    },
+    {
+      "robot": "quadrotor",
+      "dof": 7,
+      "actuators": 4,
+      "realtime_factor": 420,
+      "steps_per_sec": 210101,
+      "rss_mib_after": 100
+    },
+    {
+      "robot": "quadruped",
+      "dof": 15,
+      "actuators": 8,
+      "realtime_factor": 342,
+      "steps_per_sec": 171202,
+      "rss_mib_after": 100
+    }
+  ],
+  "sim2real_balance": {
+    "effects_all_hold": true,
+    "random_wins": 20,
+    "random_total": 20,
+    "eig_max": -1.159
+  },
+  "arms": [
+    {
+      "example": "arm_pick_place_s2r.py",
+      "nominal_open_mm": 18.2,
+      "nominal_closed_mm": 4.0,
+      "open_reached": 6,
+      "closed_reached": 16,
+      "worlds": 16,
+      "open_success_pct": 38,
+      "closed_success_pct": 100
+    },
+    {
+      "example": "arm_rrt_s2r.py",
+      "nominal_open_mm": 19.5,
+      "nominal_closed_mm": 4.2,
+      "open_reached": 9,
+      "closed_reached": 12,
+      "worlds": 12,
+      "open_success_pct": 75,
+      "closed_success_pct": 100
+    }
+  ],
+  "showcase": [
+    {
+      "robot": "ur5e",
+      "example": "ur5e_pick_place_s2r.py",
+      "task": "pick & place",
+      "metric": "mm",
+      "open_reached": [
+        0,
+        16
+      ],
+      "closed_reached": [
+        16,
+        16
+      ],
+      "open_worst": 202.5,
+      "closed_worst": 3.0,
+      "closed_median": 2.2,
+      "nominal_open": 15.3,
+      "nominal_closed": 0.2
+    },
+    {
+      "robot": "franka",
+      "example": "franka_pick_place_s2r.py",
+      "task": "pick & place",
+      "metric": "mm",
+      "open_reached": [
+        1,
+        16
+      ],
+      "closed_reached": [
+        16,
+        16
+      ],
+      "open_worst": 290.4,
+      "closed_worst": 6.8,
+      "closed_median": 1.8,
+      "nominal_open": 3.6,
+      "nominal_closed": 1.4
+    },
+    {
+      "robot": "go2",
+      "example": "go2_balance_s2r.py",
+      "task": "crouch hold",
+      "metric": "mm",
+      "open_reached": [
+        1,
+        16
+      ],
+      "closed_reached": [
+        16,
+        16
+      ],
+      "open_worst": 13.7,
+      "closed_worst": 7.3,
+      "closed_median": 3.9
+    },
+    {
+      "robot": "skydio",
+      "example": "skydio_hover_s2r.py",
+      "task": "hover + gust",
+      "metric": "cm",
+      "open_reached": [
+        0,
+        16
+      ],
+      "closed_reached": [
+        16,
+        16
+      ],
+      "open_worst": 314.8,
+      "closed_worst": 11.3,
+      "closed_median": 9.0
+    },
+    {
+      "robot": "g1",
+      "example": "g1_stand_s2r.py",
+      "task": "stand",
+      "metric": "mm",
+      "open_reached": [
+        0,
+        17
+      ],
+      "closed_reached": [
+        17,
+        17
+      ],
+      "open_worst": null,
+      "closed_worst": null,
+      "closed_median": null
+    },
+    {
+      "robot": "nav",
+      "example": "nav_dock_s2r.py",
+      "task": "dock",
+      "metric": "cm",
+      "open_reached": [
+        3,
+        12
+      ],
+      "closed_reached": [
+        12,
+        12
+      ],
+      "open_worst": 85.0,
+      "closed_worst": 15.0,
+      "closed_median": 14.0
+    }
+  ]
+}
