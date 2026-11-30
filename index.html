@@ -76,6 +76,7 @@
                 <li><a href="#showcase" class="nav-link">Work</a></li>
                 <li><a href="#benchmark" class="nav-link">Benchmarks</a></li>
                 <li><a href="#viewer" class="nav-link">Robots</a></li>
+                <li><a href="#playground" class="nav-link">Playground</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
                 <li><a href="#pricing" class="nav-link">Pricing</a></li>
                 <li><a href="#api" class="nav-link">API</a></li>
@@ -285,6 +286,25 @@
                 <p class="viewer-fallback">Loading 3D view… if this stays, your browser or network blocked the 3D library — the numbers above stand on their own.</p>
             </div>
             <p class="viewer-caption" id="viewer-caption"></p>
+        </div>
+    </section>
+
+    <!-- Playground -->
+    <section class="section playground" id="playground">
+        <div class="container">
+            <h3 class="section-label">Try it yourself</h3>
+            <h2 class="section-title">Drive a real robot arm</h2>
+            <p class="section-lead">These sliders set the arm's real joint angles. The motion is not an animation — it's the same forward kinematics the simulator runs, computed live in your browser and checked against MuJoCo's own numbers to 0.1 mm. Drag a joint, watch the arm and the end-effector coordinates follow. Drag the model to orbit it.</p>
+            <div class="playground-wrap">
+                <div class="playground-stage" id="playground-canvas">
+                    <p class="viewer-fallback">Loading playground… if this stays, your browser or network blocked the 3D library.</p>
+                </div>
+                <div class="playground-side">
+                    <div class="playground-controls" id="playground-controls"></div>
+                    <p class="playground-readout" id="playground-readout"></p>
+                    <p class="playground-note">Three hinge joints, the same 3-DoF arm from the benchmark and the 3D viewer. Joint limits are its real ones.</p>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -746,6 +766,10 @@ curl -X POST https://api.vijay-v-scientific.com/qr/generate \
     <script src="js/robots3d-spec.js"></script>
     <script src="js/robots3d-viewer.js"></script>
     <script src="js/robots3d.js"></script>
+    <script src="js/linmath.js"></script>
+    <script src="js/playground-spec.js"></script>
+    <script src="js/playground-viewer.js"></script>
+    <script src="js/playground.js"></script>
     <script src="js/offer-spec.js"></script>
     <script src="js/offer.js"></script>
     <script src="js/main.js"></script>

@@ -1590,6 +1590,98 @@ a {
     .viewer-stage { height: 340px; }
 }
 
+/* ===== Playground ===== */
+.playground-wrap {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+.playground-stage {
+    position: relative;
+    width: 100%;
+    min-height: 460px;
+    background: radial-gradient(circle at 50% 35%, rgba(99, 102, 241, 0.12), rgba(6, 6, 15, 0) 70%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+}
+.playground-stage canvas { display: block; }
+.playground-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+.playground-controls { display: flex; flex-direction: column; gap: 1.15rem; }
+.pg-slider label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+.pg-slider .pg-val {
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+.pg-slider input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gradient-1));
+    outline: none;
+    cursor: pointer;
+}
+.pg-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+}
+.pg-slider input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--accent);
+}
+.playground-readout {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    padding: 0.75rem 0.9rem;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.playground-readout b { color: var(--text-primary); font-weight: 600; }
+.playground-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+@media (max-width: 760px) {
+    .playground-wrap { grid-template-columns: 1fr; }
+    .playground-stage { min-height: 360px; }
+}
+
 /* ===== Quote builder ===== */
 .offer-wrap { margin-top: 1rem; }
 .offer-grid {
