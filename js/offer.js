@@ -90,15 +90,28 @@
     quote.classList.toggle('offer-fixed', !!q.fixed);
   }
 
+  function enquiryBody(q, line) {
+    return `Hi Vijay,\n\nI'd like ${q.service.toLowerCase()}.\n\n${line}\n(Chosen scope: ${describeScope()})\n\nMy details:\n`;
+  }
+
   function sendEnquiry() {
     const q = currentEstimate();
     const line = S.quoteLine(q);
+    const subject = q.service + ' enquiry';
     const subj = document.getElementById('subject');
     const msg = document.getElementById('message');
-    if (subj) subj.value = q.service + ' enquiry';
-    if (msg) msg.value = `Hi Vijay,\n\nI'd like ${q.service.toLowerCase()}.\n\n${line}\n(Chosen scope: ${describeScope()})\n\nMy details:\n`;
-    if (typeof prefillContact === 'function') prefillContact(q.service + ' enquiry');
-    setTimeout(() => { if (msg) msg.focus(); }, 650);
+    if (subj) {
+      // The contact form is on this page (the Contact page): fill it in place.
+      subj.value = subject;
+      if (msg) msg.value = enquiryBody(q, line);
+      if (typeof prefillContact === 'function') prefillContact(subject);
+      setTimeout(() => { if (msg) msg.focus(); }, 650);
+    } else {
+      // Quote tool is on another page: hand the enquiry to the Contact page.
+      const url = 'contact.html?subject=' + encodeURIComponent(subject)
+                + '&message=' + encodeURIComponent(enquiryBody(q, line));
+      window.location.href = url;
+    }
   }
 
   function describeScope() {

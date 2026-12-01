@@ -32,7 +32,11 @@ def show(n):
 class TestOfferPrices(unittest.TestCase):
     def setUp(self):
         self.prices = base_prices_from_js()
-        self.index = INDEX.read_text(encoding="utf-8")
+        # The prices can live on any page after the multi-page split, so scan
+        # every page in the site root, not just the home page.
+        self.pages = "\n".join(
+            p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("*.html"))
+        )
 
     def test_parser_found_all_six_services(self):
         # If the regex misses (e.g. someone renames fields), don't pass vacuously.
@@ -42,9 +46,9 @@ class TestOfferPrices(unittest.TestCase):
         for name, base in self.prices.items():
             self.assertIn(
                 show(base),
-                self.index,
+                self.pages,
                 f"the quote tool charges {show(base)} for {name!r}, but "
-                f"that string is nowhere in index.html — the prices drifted.",
+                f"that string is nowhere in the site pages — the prices drifted.",
             )
 
     def test_no_absurd_price(self):

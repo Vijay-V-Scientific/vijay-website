@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06060f">
+    <meta name="author" content="Vijay Yadav">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <title>Work & Sim-to-Real Benchmarks — V-Scientific</title>
+    <meta name="description" content="Real results: computer vision, LLM agents and robotics projects, with a live sim-to-real benchmark of the LitSim planner — error, speed and success across five robots.">
+    <link rel="canonical" href="https://vijay-v-scientific.com/work.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vijay-v-scientific.com/work.html">
+    <meta property="og:title" content="Work & Sim-to-Real Benchmarks — V-Scientific">
+    <meta property="og:description" content="Real results: computer vision, LLM agents and robotics projects, with a live sim-to-real benchmark of the LitSim planner — error, speed and success across five robots.">
+    <meta property="og:image" content="https://vijay-v-scientific.com/assets/og.png">
+    <meta property="og:site_name" content="V-Scientific">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Work & Sim-to-Real Benchmarks — V-Scientific">
+    <meta name="twitter:description" content="Real results: computer vision, LLM agents and robotics projects, with a live sim-to-real benchmark of the LitSim planner — error, speed and success across five robots.">
+    <meta name="twitter:image" content="https://vijay-v-scientific.com/assets/og.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type": "Person", "name": "Vijay Yadav", "url": "https://vijay-v-scientific.com/",
+         "jobTitle": "AI & Robotics Engineer", "email": "vijay.v.scientific@gmail.com",
+         "knowsAbout": ["Machine Learning", "Computer Vision", "Large Language Models", "Robotics", "Reinforcement Learning", "Software as a Service"],
+         "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Hertfordshire"}},
+        {"@type": "ProfessionalService", "name": "V-Scientific — AI & Robotics Engineering",
+         "brand": {"@type": "Brand", "name": "V-Scientific"}, "founder": "Vijay Yadav",
+         "url": "https://vijay-v-scientific.com/", "email": "vijay.v.scientific@gmail.com",
+         "priceRange": "£££", "areaServed": "Worldwide",
+         "description": "Fixed-price AI, machine learning, computer vision, LLM agent and robotics engineering services, plus a developer API, paid tools and licensable software."}
+      ]
+    }
+    </script>
+  </head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">V<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="work.html" class="nav-link active">Work</a></li>
+                <li><a href="robotics.html" class="nav-link">Robotics</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="api.html" class="nav-link">API</a></li>
+                <li><a href="notes.html" class="nav-link">Notes</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <section class="pagehead"><div class="container"><h1 class="pagehead-title">Work & results</h1><p class="pagehead-sub">Selected projects and the sim-to-real benchmarks behind the LitSim planner — measured, reproducible evidence rather than slides.</p></div></section>
+
+<section class="section showcase" id="showcase">
+        <div class="container">
+            <h3 class="section-label">Real Work, Real Physics</h3>
+            <h2 class="section-title">Open-loop misses by 202&nbsp;mm. LitSim lands within 3.0&nbsp;mm.</h2>
+            <p class="section-lead">LitSim is my own robot-simulation engine — built from scratch on MuJoCo — and this is a real task run through it. A faithful UR5e arm is designed on a <em>nominal</em> model, then run on <em>unseen</em> real-world hardware: heavier links, motor lag, and noisy, delayed encoders. Left, the usual approach (burn the setpoints) ends 199&nbsp;mm away. Right, LitSim's closed-loop controller watches the encoders and lands on target — and not only in the world shown here: across all 16 randomised hardware worlds it never missed by more than 3.0&nbsp;mm.</p>
+            <figure class="showcase-fig">
+                <video class="showcase-video" controls playsinline loop preload="metadata" poster="assets/litsim-hero-poster.jpg">
+                    <source src="assets/litsim-hero-s2r.mp4" type="video/mp4">
+                    Your browser can't play this video.
+                </video>
+                <figcaption class="showcase-cap">LitSim sim-to-real on a UR5e (Google DeepMind Menagerie model) · same controller design, two hardware worlds · green = landed inside 20&nbsp;mm · rendered headlessly, zero GPU</figcaption>
+            </figure>
+            <p class="section-lead" style="margin-top:2.2rem">The same controller, with <strong>no retuning whatsoever</strong>, dropped onto a different industrial arm: the Franka Emika Panda. It has seven joints (not six), no tool-mounting site — so LitSim resolves the hand through a body Jacobian instead — and stiffer servos. Left, the open-loop setpoints miss by 218&nbsp;mm. Right, the identical LitSim law lands on target. Across 16 unseen randomised hardware worlds it never missed by more than 6.8&nbsp;mm (median 1.8&nbsp;mm).</p>
+            <figure class="showcase-fig">
+                <video class="showcase-video" controls playsinline loop preload="metadata" poster="assets/litsim-franka-poster.jpg">
+                    <source src="assets/litsim-franka-s2r.mp4" type="video/mp4">
+                    Your browser can't play this video.
+                </video>
+                <figcaption class="showcase-cap">The same LitSim controller — zero retuning — on a Franka Panda (Google DeepMind Menagerie model) · green = landed inside 20&nbsp;mm · rendered headlessly, zero GPU</figcaption>
+            </figure>
+            <h3 class="section-label" style="margin-top:3.4rem">Not just arms</h3>
+            <p class="section-lead">The same LitSim engine — its bridge, its randomiser, its controllers — driven on five different <em>kinds</em> of robot, each solved for its own physics, then run through 16+ unseen randomised hardware worlds. Every video below is the same honest side-by-side: the naive approach on the left, LitSim closed-loop on the right, one randomised hardware world, measured on CPU.</p>
+
+            <figure class="showcase-fig">
+                <video class="showcase-video" controls playsinline loop preload="metadata" poster="assets/litsim-go2-poster.jpg">
+                    <source src="assets/litsim-go2-s2r.mp4" type="video/mp4">
+                    Your browser can't play this video.
+                </video>
+                <figcaption class="showcase-cap">Unitree Go2 quadruped (Google DeepMind Menagerie model) — hold a crouch against ±20&nbsp;% mass/gain/damping, latency and encoder noise · left, an open-loop joint PD is left high (red); right, LitSim balance feedback drives it to target (green) · the video drives a deliberately deeper crouch than the headline stance so the difference is visible · rendered headlessly, zero GPU</figcaption>
+            </figure>
+
+            <figure class="showcase-fig">
+                <video class="showcase-video" controls playsinline loop preload="metadata" poster="assets/litsim-skydio-poster.jpg">
+                    <source src="assets/litsim-skydio-s2r.mp4" type="video/mp4">
+                    Your browser can't play this video.
+                </video>
+                <figcaption class="showcase-cap">Skydio X2 quadrotor (Google DeepMind Menagerie model) — hover and reject a lateral wind gust through quaternion attitude control and rotor-mixer allocation · left, the nominal open-loop command falls ~98&nbsp;cm to the ground; right, LitSim holds position to 0.6&nbsp;cm and stays level · rendered headlessly, zero GPU</figcaption>
+            </figure>
+
+            <figure class="showcase-fig">
+                <video class="showcase-video" controls playsinline loop preload="metadata" poster="assets/litsim-g1-poster.jpg">
+                    <source src="assets/litsim-g1-s2r.mp4" type="video/mp4">
+                    Your browser can't play this video.
+                </video>
+                <figcaption class="showcase-cap">Unitree G1 humanoid (Google DeepMind Menagerie model) — hold the standing stance · left, a naive arm-style joint servo topples it (702&nbsp;mm base drop); right, LitSim's gravity feedforward through the braced legs keeps it upright (1.6&nbsp;mm) · rendered headlessly, zero GPU</figcaption>
+            </figure>
+
+            <figure class="showcase-fig">
+                <video class="showcase-video" controls playsinline loop preload="metadata" poster="assets/litsim-nav-poster.jpg">
+                    <source src="assets/litsim-nav-s2r.mp4" type="video/mp4">
+                    Your browser can't play this video.
+                </video>
+                <figcaption class="showcase-cap">Autonomous rover — patrol a mapped room, then dock on a target with wheels that lie about distance · white ring = where it truly is, orange = where it thinks it is · left, dead-reckoning from wheel odometry smears the map and drifts ~20&nbsp;cm; right, LIDAR localisation stays on the ring and docks · rendered headlessly, zero GPU</figcaption>
+            </figure>
+
+            <div class="rt-grid">
+                <div class="rt-card">
+                    <div class="rt-icon">🦾</div>
+                    <h4>Manipulator arm</h4>
+                    <p class="rt-model">UR5e / Franka Panda · 6–7&nbsp;DOF</p>
+                    <p class="rt-task">Pick &amp; place under mass, gain, damping and motor-lag randomisation. The open loop misses by ~20&nbsp;cm; LitSim's closed loop lands on target.</p>
+                    <span class="rt-badge">16/16 · worst 3.0&nbsp;mm</span>
+                </div>
+                <div class="rt-card">
+                    <div class="rt-icon">🐕</div>
+                    <h4>Quadruped</h4>
+                    <p class="rt-model">Unitree Go2 · 12&nbsp;actuated legs</p>
+                    <p class="rt-task">Hold a standing crouch against ±20% mass, gain, damping and timestep, plus latency, lag, noise and bias on the encoders.</p>
+                    <span class="rt-badge">16/16 · worst 7.3&nbsp;mm</span>
+                </div>
+                <div class="rt-card">
+                    <div class="rt-icon">🛸</div>
+                    <h4>Quadrotor</h4>
+                    <p class="rt-model">Skydio X2 · free-flying 6-DOF</p>
+                    <p class="rt-task">Hover and reject a wind gust through quaternion attitude control and rotor-mixer allocation. Open-loop loses metres of height; LitSim holds position and stays level.</p>
+                    <span class="rt-badge">16/16 · holds hover</span>
+                </div>
+                <div class="rt-card">
+                    <div class="rt-icon">🤖</div>
+                    <h4>Humanoid</h4>
+                    <p class="rt-model">Unitree G1 · 29&nbsp;DOF, bipedal</p>
+                    <p class="rt-task">Hold the standing stance. A naive arm-style joint PD topples it every time; gravity feedforward through the rigid braced legs keeps it up on every randomised world.</p>
+                    <span class="rt-badge">17/17 stance held</span>
+                </div>
+                <div class="rt-card">
+                    <div class="rt-icon">🧭</div>
+                    <h4>Autonomous rover</h4>
+                    <p class="rt-model">Differential-drive + LIDAR</p>
+                    <p class="rt-task">Map, patrol, then dock onto a target after a 13&nbsp;s patrol over randomised wheel dynamics. Dead-reckoning drifts past tolerance; LIDAR localisation returns to within 15&nbsp;cm.</p>
+                    <span class="rt-badge">12/12 docked</span>
+                </div>
+            </div>
+            <p class="rt-note">Manipulation, locomotion, flight, balance and autonomy — five control paradigms, one engine. Each result reproduced from LitSim installed as a standalone package, not from a source copy.</p>
+        </div>
+    </section>
+
+<section class="section benchmark" id="benchmark">
+        <div class="container">
+            <h3 class="section-label">Measured, Not Claimed</h3>
+            <h2 class="section-title">The numbers behind the videos</h2>
+            <p class="section-lead">Every figure below is generated by running the LitSim examples on CPU — no hand-typed results. Each task is designed on a <em>nominal</em> model, then run on <em>unseen</em> randomised hardware worlds (heavier links, motor lag, noisy delayed sensors). The bars share the same scale, so a shorter bar really is a smaller error. Hit <span style="color:var(--accent-light)">reload</span> after re-running the examples to refresh them.</p>
+            <div class="bench-grid" id="bench-grid">
+                <p class="bench-fallback">Loading benchmark…</p>
+            </div>
+            <h3 class="section-label" style="margin-top:2.5rem">Simulation speed</h3>
+            <div id="bench-speed"></div>
+            <p class="bench-stamp" id="bench-stamp"></p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="index.html" class="logo logo-lg">V-Scientific</a>
+                <p class="footer-tag">AI &amp; Robotics Engineering — custom ML, computer vision, LLM agents, robotics &amp; a developer API. By Vijay Yadav.</p>
+            </div>
+            <div class="footer-bottom">
+                <a href="mailto:vijay.v.scientific@gmail.com">vijay.v.scientific@gmail.com</a>
+                <span class="footer-divider"></span>
+                <a href="work.html">Work</a>
+                <a href="services.html">Services</a>
+                <a href="services.html#pricing">Pricing</a>
+                <a href="api.html">API</a>
+                <a href="api.html#tools">Tools</a>
+                <a href="api.html#software">Software</a>
+                <a href="contact.html">Contact</a>
+                <p class="footer-copy">© 2026 Vijay Yadav. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/benchmark.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

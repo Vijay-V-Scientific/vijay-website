@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06060f">
+    <meta name="author" content="Vijay Yadav">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <title>Developer API, Tools & Software — V-Scientific</title>
+    <meta name="description" content="A pay-as-you-go developer API for image, QR and data endpoints, paid desktop tools and licensable computer-vision software. Grab a free key and start calling in one click.">
+    <link rel="canonical" href="https://vijay-v-scientific.com/api.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vijay-v-scientific.com/api.html">
+    <meta property="og:title" content="Developer API, Tools & Software — V-Scientific">
+    <meta property="og:description" content="A pay-as-you-go developer API for image, QR and data endpoints, paid desktop tools and licensable computer-vision software. Grab a free key and start calling in one click.">
+    <meta property="og:image" content="https://vijay-v-scientific.com/assets/og.png">
+    <meta property="og:site_name" content="V-Scientific">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Developer API, Tools & Software — V-Scientific">
+    <meta name="twitter:description" content="A pay-as-you-go developer API for image, QR and data endpoints, paid desktop tools and licensable computer-vision software. Grab a free key and start calling in one click.">
+    <meta name="twitter:image" content="https://vijay-v-scientific.com/assets/og.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type": "Person", "name": "Vijay Yadav", "url": "https://vijay-v-scientific.com/",
+         "jobTitle": "AI & Robotics Engineer", "email": "vijay.v.scientific@gmail.com",
+         "knowsAbout": ["Machine Learning", "Computer Vision", "Large Language Models", "Robotics", "Reinforcement Learning", "Software as a Service"],
+         "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Hertfordshire"}},
+        {"@type": "ProfessionalService", "name": "V-Scientific — AI & Robotics Engineering",
+         "brand": {"@type": "Brand", "name": "V-Scientific"}, "founder": "Vijay Yadav",
+         "url": "https://vijay-v-scientific.com/", "email": "vijay.v.scientific@gmail.com",
+         "priceRange": "£££", "areaServed": "Worldwide",
+         "description": "Fixed-price AI, machine learning, computer vision, LLM agent and robotics engineering services, plus a developer API, paid tools and licensable software."}
+      ]
+    }
+    </script>
+  </head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">V<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="work.html" class="nav-link">Work</a></li>
+                <li><a href="robotics.html" class="nav-link">Robotics</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="api.html" class="nav-link active">API</a></li>
+                <li><a href="notes.html" class="nav-link">Notes</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <section class="pagehead"><div class="container"><h1 class="pagehead-title">API, tools & software</h1><p class="pagehead-sub">Stateless image, QR and data endpoints on pay-as-you-go credits, plus off-the-shelf tools and licensable computer-vision software.</p></div></section>
+
+<section class="section api" id="api">
+        <div class="container">
+            <h3 class="section-label">For Developers</h3>
+            <h2 class="section-title">The V-Scientific API</h2>
+            <p class="section-lead">Stateless image, QR and data endpoints you can call from any language. Grab a free API key in one click, then pay only as you go — every call costs a small number of credits.</p>
+            <div class="api-grid">
+                <div class="api-endpoints">
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/image/info</code><span>Dimensions, format, EXIF</span></div>
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/image/dominant-color</code><span>Colour palette from any image</span></div>
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/image/resize</code><span>Resize, keep aspect</span></div>
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/image/thumbnail</code><span>Fast thumbnails</span></div>
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/image/exif-strip</code><span>Remove metadata / GPS</span></div>
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/qr/generate</code><span>QR code from text or URL</span></div>
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/text/stats</code><span>Word / line / char counts</span></div>
+                    <div class="api-endpoint"><code class="verb">POST</code><code class="path">/csv/to-json</code><span>CSV to clean JSON</span></div>
+                </div>
+                <div class="api-demo">
+                    <div class="api-demo-head">Try it — paste a URL or text</div>
+                    <div class="api-demo-row">
+                        <input type="text" id="qr-input" value="https://vijay-v-scientific.com" aria-label="Text for QR code">
+                        <button class="btn btn-primary btn-sm" id="qr-make">Make QR</button>
+                    </div>
+                    <div class="api-demo-preview" id="qr-preview">
+                        <p class="api-hint">Live QR demo — the real API endpoint powers this.</p>
+                    </div>
+                    <div class="api-code">
+<pre><code># 1. get a free key (one POST)
+curl -X POST https://api.vijay-v-scientific.com/key \
+  -H "Content-Type: application/json" \
+  -d '{"email":"you@example.com"}'
+
+# 2. call any endpoint with your key
+curl -X POST https://api.vijay-v-scientific.com/qr/generate \
+  -H "x-api-key: vsc_YOUR_KEY" \
+  --data-urlencode "text=https://example.com" \
+  -o qr.png</code></pre>
+                    </div>
+                    <p class="api-price-line">Free <strong>200</strong> credits / mo · Starter <strong>£9</strong>/mo 25k · Growth <strong>£29</strong>/mo 100k · Scale <strong>£99</strong>/mo 500k · one-time top-ups from <strong>£5</strong>.</p>
+                    <div class="api-buy-row">
+                        <button class="btn btn-primary" id="get-key-btn" type="button">Get a free API key</button>
+                        <a class="btn btn-secondary buy" href="https://buy.stripe.com/14A6oAcY932w6QA6Tz2400h" data-fallback="V-Scientific API Starter (£9/mo)">Starter · £9/mo</a>
+                        <a class="btn btn-secondary buy" href="https://buy.stripe.com/14A3co9LXauYa2M6Tz2400i" data-fallback="V-Scientific API Growth (£29/mo)">Growth · £29/mo</a>
+                        <a class="btn btn-secondary buy" href="https://buy.stripe.com/aFa6oA8HTfPideY5Pv2400j" data-fallback="V-Scientific API Scale (£99/mo)">Scale · £99/mo</a>
+                    </div>
+                    <div class="api-topups">Top up any time:
+                        <a class="buy" href="https://buy.stripe.com/4gM6oAe2d1Ysfn6cdT2400k" data-fallback="5,500 API credits (£5)">5.5k · £5</a>
+                        <a class="buy" href="https://buy.stripe.com/4gM5kw7DP0Uo6QA7XD2400l" data-fallback="25,000 API credits (£20)">25k · £20</a>
+                        <a class="buy" href="https://buy.stripe.com/3cI28k2jv6eI2Ak5Pv2400m" data-fallback="60,000 API credits (£50)">60k · £50</a>
+                    </div>
+                    <div class="api-keyout" id="key-out" hidden>
+                        <p>Your free API key — <strong>copy and save it now</strong>:</p>
+                        <code id="key-value"></code>
+                        <p class="api-hint">Send it as the <code>x-api-key</code> header. 200 credits included, no card needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="section tools" id="tools">
+        <div class="container">
+            <h3 class="section-label">Buy &amp; Use Today</h3>
+            <h2 class="section-title">Paid tools, ready in minutes</h2>
+            <p class="section-lead">Small, sharp utilities that solve one annoying job really well. Buy once, download instantly, run offline. Built and tested by me.</p>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">🖼️</div>
+                    <h4>ImagePack</h4>
+                    <p class="tool-tagline">Batch-process thousands of images in one command.</p>
+                    <ul class="price-list">
+                        <li>Resize / thumbnail at once</li>
+                        <li>Strip EXIF &amp; GPS privacy</li>
+                        <li>Extract dominant colour palettes</li>
+                        <li>CSV report of every file</li>
+                        <li>Runs on Windows / Mac / Linux</li>
+                    </ul>
+                    <div class="service-foot">
+                        <span class="price">£19 one-off</span>
+                        <a class="btn btn-primary btn-sm buy" href="https://buy.stripe.com/4gM8wIe2deLe7UE5Pv24005" data-fallback="ImagePack (£19)">Buy</a>
+                    </div>
+                    <p class="tool-meta">Python CLI · full source included · MIT you own it</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🧹</div>
+                    <h4>DataClean</h4>
+                    <p class="tool-tagline">Turn a messy CSV into a clean one in one command.</p>
+                    <ul class="price-list">
+                        <li>Trim &amp; normalise headers</li>
+                        <li>Drop empty rows &amp; columns</li>
+                        <li>Remove duplicate rows</li>
+                        <li>Coerce messy numbers</li>
+                        <li>Change report so you trust it</li>
+                    </ul>
+                    <div class="service-foot">
+                        <span class="price">£19 one-off</span>
+                        <a class="btn btn-primary btn-sm buy" href="https://buy.stripe.com/cNieV68HTbz2fn6b9P24006" data-fallback="DataClean (£19)">Buy</a>
+                    </div>
+                    <p class="tool-meta">Python CLI · handles CSV of any size · source included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="section software" id="software">
+        <div class="container">
+            <h3 class="section-label">Own the Code</h3>
+            <h2 class="section-title">Licensable software</h2>
+            <p class="section-lead">Production-grade components you install on your own servers, with the full source. No usage limits, no vendor lock-in.</p>
+            <div class="software-card">
+                <div class="software-info">
+                    <div class="tool-icon">🎯</div>
+                    <h4>VisionPipeline — object counting microservice</h4>
+                    <p>Give it a photo, it counts and measures the objects in it — parts on a line, cells under a microscope, coins, plates, products on a shelf. No training, no GPU. Ships as a Python library <em>and</em> a REST API you deploy anywhere.</p>
+                    <ul class="price-list">
+                        <li>Count, locate, measure &amp; classify shapes</li>
+                        <li>Runs on CPU, on-prem or in cloud</li>
+                        <li>Library + FastAPI microservice</li>
+                        <li>Full source code, your licence forever</li>
+                        <li>Docs &amp; integration guide</li>
+                    </ul>
+                </div>
+                <div class="software-buy">
+                    <div class="price-amount">£499</div>
+                    <p class="price-desc">single-project source licence</p>
+                    <a class="btn btn-primary buy" href="https://buy.stripe.com/6oU14g4rD8mQdeYdhX24007" data-fallback="VisionPipeline source licence (£499)">Buy Licence</a>
+                    <a class="btn btn-secondary buy btn-sm" href="https://buy.stripe.com/6oU4gsbU5cD61wgcdT24008" data-fallback="VisionPipeline demo (£0)">See a demo (£0)</a>
+                    <p class="tool-meta">Want it as a hosted API instead? <a href="#api">See the API</a>.</p>
+                </div>
+            </div>
+            <div class="software-card">
+                <div class="software-info">
+                    <div class="tool-icon">🤖</div>
+                    <h4>LitSim — Robot Simulation &amp; Sim-to-Real</h4>
+                    <p>My own robot-simulation engine, built from scratch on MuJoCo: physics, control, a hardware bridge and domain randomisation in one small package. Design a controller once, then run it unchanged on real, unseen hardware — proven below, not promised.</p>
+                    <ul class="price-list">
+                        <li><strong>Sim-to-real, measured:</strong> a UR5e reaches its target in 16 of 16 randomised hardware worlds — worst 3.0&nbsp;mm, median 2.2&nbsp;mm (open-loop 202&nbsp;mm off)</li>
+                        <li><strong>One method, two real arms:</strong> the same controller with no retuning drives a Franka Panda too — 16 of 16 worlds, worst 6.8&nbsp;mm, median 1.8&nbsp;mm (open-loop 1&nbsp;of&nbsp;16)</li>
+                        <li><strong>Validated across five robot types</strong> — arm, quadruped (Go2), quadrotor (Skydio&nbsp;X2), humanoid (G1) and an autonomous rover — every controller held on 12–17 unseen randomised hardware worlds each (see the showcase above)</li>
+                        <li>Drives 71 real models (UR5e, Franka, Spot…) via MuJoCo Menagerie, plus built-in cartpole, arm, quadrotor, quadruped and a differential-drive rover</li>
+                        <li>~300–5,000× realtime on one CPU core, no GPU — runs alongside your other work; 32&nbsp;KB wheel</li>
+                        <li>Hardware serial bridge + domain randomisation, validated across 20 randomised worlds</li>
+                    </ul>
+                </div>
+                <div class="software-buy">
+                    <div class="price-amount">£199</div>
+                    <p class="price-desc">One-time · full source licence</p>
+                    <a class="btn btn-primary buy" href="https://buy.stripe.com/aFa00c8HTcD6fn66Tz2400n" data-subject="Purchase: LitSim — source licence (£199)">Get LitSim</a>
+                    <p class="tool-meta">Python 3.10+ · Windows &amp; Linux. Command-line, no account needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="section oss" id="oss">
+        <div class="container">
+            <h3 class="section-label">Open Source</h3>
+            <h2 class="section-title">What's on my GitHub</h2>
+            <p class="section-lead">A live view of the public work at <a href="https://github.com/Vijay-V-Scientific" target="_blank" rel="noopener">github.com/Vijay-V-Scientific</a>. It reads straight from the GitHub API; if the API can't be reached it shows a recent snapshot instead.</p>
+            <div class="gh-grid" id="gh-repos">
+                <p class="gh-desc">Loading repositories…</p>
+            </div>
+            <p class="gh-stamp" id="gh-stamp"></p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="index.html" class="logo logo-lg">V-Scientific</a>
+                <p class="footer-tag">AI &amp; Robotics Engineering — custom ML, computer vision, LLM agents, robotics &amp; a developer API. By Vijay Yadav.</p>
+            </div>
+            <div class="footer-bottom">
+                <a href="mailto:vijay.v.scientific@gmail.com">vijay.v.scientific@gmail.com</a>
+                <span class="footer-divider"></span>
+                <a href="work.html">Work</a>
+                <a href="services.html">Services</a>
+                <a href="services.html#pricing">Pricing</a>
+                <a href="api.html">API</a>
+                <a href="api.html#tools">Tools</a>
+                <a href="api.html#software">Software</a>
+                <a href="contact.html">Contact</a>
+                <p class="footer-copy">© 2026 Vijay Yadav. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/research.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

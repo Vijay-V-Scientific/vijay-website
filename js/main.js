@@ -25,8 +25,42 @@ function highlightNav() {
         }
     });
 }
-window.addEventListener('scroll', highlightNav);
-highlightNav();
+// On multi-page sites the nav links are real page URLs, not #anchors, so the
+// scroll-spy would wrongly clear the active item. Only run it if this page
+// actually has in-page nav anchors (it does not on any of the seven pages).
+if (document.querySelector('.nav-link[href^="#"]')) {
+    window.addEventListener('scroll', highlightNav);
+    highlightNav();
+}
+
+// ===== Deep-link prefill: contact.html?subject=…&message=… =====
+// A "Buy"/"Get this" button or the quote tool on another page sends the visitor
+// here with the enquiry filled in; read it once, then tidy the URL.
+(function () {
+    const params = new URLSearchParams(window.location.search);
+    const subject = params.get('subject');
+    const message = params.get('message');
+    if (!subject && !message) return;
+    const subjectField = document.getElementById('subject');
+    const messageField = document.getElementById('message');
+    if (subject && subjectField) subjectField.value = subject;
+    if (message && messageField) messageField.value = message;
+    if (subjectField || messageField) {
+        const note = document.getElementById('form-success');
+        if (note) {
+            note.textContent = 'Your enquiry is filled in below — add your name and email and send.';
+            note.classList.remove('error');
+            note.classList.add('success');
+        }
+        const nameField = document.getElementById('name');
+        const contact = document.getElementById('contact');
+        if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => { if (nameField) nameField.focus(); }, 500);
+    }
+    if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', window.location.pathname);
+    }
+})();
 
 // ===== Mobile menu toggle =====
 const navToggle = document.getElementById('nav-toggle');
@@ -70,6 +104,8 @@ revealElements.forEach(el => revealObserver.observe(el));
 // ===== Contact form (EmailJS) =====
 const contactForm = document.getElementById('contact-form');
 const formSuccess = document.getElementById('form-success');
+// Only the Contact page has the form; guard so main.js loads everywhere.
+if (contactForm) {
 const submitBtn = contactForm.querySelector('button[type="submit"]');
 
 contactForm.addEventListener('submit', (e) => {
@@ -106,6 +142,7 @@ contactForm.addEventListener('submit', (e) => {
             submitBtn.textContent = 'Send Message';
         });
 });
+}
 
 // ===== Pricing / buy buttons =====
 // Until real Stripe links exist, placeholder links (containing "test_")

@@ -1758,3 +1758,37 @@ a {
     .offer-grid { grid-template-columns: 1fr; }
     .offer-quote { position: static; }
 }
+
+/* ===== Page hero (multi-page header band) ===== */
+.pagehead {
+    position: relative;
+    padding: 160px 0 60px;
+    background:
+        radial-gradient(900px 320px at 15% -20%, rgba(99,102,241,0.18), transparent 60%),
+        radial-gradient(700px 280px at 85% -10%, rgba(6,182,212,0.12), transparent 60%);
+    border-bottom: 1px solid var(--border);
+}
+.pagehead .container { display: block; }
+.pagehead-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+.pagehead-sub {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 720px;
+    line-height: 1.6;
+    margin: 0;
+}
+@media (max-width: 768px) {
+    .pagehead { padding: 120px 0 40px; }
+    .pagehead-sub { font-size: 1rem; }
+}

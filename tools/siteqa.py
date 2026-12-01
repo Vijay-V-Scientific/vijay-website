@@ -40,11 +40,41 @@ def audit(root, entry="index.html"):
     return out
 
 
+def audit_page(root, entry):
+    """Findings for ONE page, without the whole-site duplicate check."""
+    root = Path(root)
+    page = root / entry
+    if not page.is_file():
+        return [finding("FAIL", "missing-entry", f"{entry} not found")]
+    text = page.read_text(encoding="utf-8", errors="replace")
+    p = parse(text)
+    tags = p.tags
+    out = check_head(text, tags)
+    out += check_structured(text)
+    out += check_links(tags, root, element_ids(tags))
+    out += check_media_accessibility(tags)
+    out += check_claims(p.text)
+    return out
+
+
+def audit_all(root):
+    """Audit every page in the site root; the asset-duplicate check runs once."""
+    root = Path(root)
+    entries = sorted(p.name for p in root.glob("*.html"))
+    out = []
+    for entry in entries:
+        out += [dict(f, page=entry) for f in audit_page(root, entry)]
+    out += [dict(f, page="(site)") for f in check_duplicates(root / "assets")]
+    return out
+
+
 def report(findings, stream=None):
-    """Print the findings and return how many were FAIL."""
+    """Print the findings (each may carry a page tag) and return the FAIL count."""
     fails = sum(f["level"] == "FAIL" for f in findings)
     for f in findings:
-        print(f"{f['level']:4}  {f['code']:24} {f['msg']}", file=stream)
+        where = f" [{f['page']}]" if f.get("page") else ""
+        print(f"{f['level']:4}  {f['code']:24} {where} {f['msg']}".rstrip(),
+              file=stream)
     print(f"\n{len(findings)} findings: {fails} FAIL, "
           f"{len(findings) - fails} WARN", file=stream)
     return fails
@@ -55,7 +85,7 @@ def main(argv=None):
     strict = "--strict" in argv
     pos = [a for a in argv if not a.startswith("--")]
     root = Path(pos[0]) if pos else Path.cwd()
-    fails = report(audit(root))       # always run; `and` would skip it
+    fails = report(audit_all(root))       # audit every page
     return 1 if strict and fails else 0
 
 
