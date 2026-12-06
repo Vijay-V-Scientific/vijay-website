@@ -1,0 +1,298 @@
+{
+  "source": "/home/vijay/vijay-api-worker/data/endpoints.json",
+  "note": "Offline snapshot of the vscientific-api endpoint list. Copied and validated from the worker repo's committed data/endpoints.json (itself regenerated from app.openapi() by tools/export_endpoints.py there). Refresh with tools/refresh_endpoints.py.",
+  "generated": "2026-12-06",
+  "name": "V-Scientific API",
+  "version": "1.1.0",
+  "count": 48,
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/image/info",
+      "description": "Read image dimensions, mode, format, size and channel stats.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/image/exif-strip",
+      "description": "Re-encode the image without EXIF metadata (removes GPS/location).",
+      "cost": 2
+    },
+    {
+      "method": "POST",
+      "path": "/image/resize",
+      "description": "Resize to exact (w,h), width/height fit, or area-based size (fit option).",
+      "cost": 3
+    },
+    {
+      "method": "POST",
+      "path": "/image/thumbnail",
+      "description": "Scale to fit inside size x size, preserving aspect ratio.",
+      "cost": 3
+    },
+    {
+      "method": "POST",
+      "path": "/image/dominant-color",
+      "description": "Find the k dominant colours (k-means, k up to 8).",
+      "cost": 2
+    },
+    {
+      "method": "POST",
+      "path": "/image/convert",
+      "description": "Convert to PNG/JPEG/WebP/AVIF with a quality option.",
+      "cost": 2
+    },
+    {
+      "method": "POST",
+      "path": "/image/crop",
+      "description": "Crop a rectangle out of the image (x, y, width, height).",
+      "cost": 2
+    },
+    {
+      "method": "POST",
+      "path": "/image/base64",
+      "description": "Return the image as a data: URI for embedding in HTML or markdown.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/image/compress",
+      "description": "Re-encode to shrink the file; never returns a larger file than the input.\n\nDefault target is WebP (measured 34-56% smaller than JPEG/PNG on photos).\nPass fmt=jpeg/webp/png to force one. Savings are reported in response\nheaders; if the image is already optimal the original bytes come back.",
+      "cost": 2
+    },
+    {
+      "method": "POST",
+      "path": "/qr/generate",
+      "description": "Render text as a QR code PNG; box size, colours and border are options.",
+      "cost": 2
+    },
+    {
+      "method": "POST",
+      "path": "/qr/svg",
+      "description": "Render text as a QR code as vector SVG (infinitely scalable).",
+      "cost": 2
+    },
+    {
+      "method": "POST",
+      "path": "/csv/to-json",
+      "description": "Parse a CSV/TSV upload into JSON rows with detected dialect (first 1000 rows).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/hash",
+      "description": "Hash text or a file with one or more algorithms (md5, sha1, sha256, ...).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/base64",
+      "description": "Base64 encode or decode text (validates on decode).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/base32",
+      "description": "Base32 encode or decode text (validates on decode).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/json",
+      "description": "Validate, pretty-print or minify a JSON document.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/url",
+      "description": "URL-encode/decode, or parse/build query strings.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/color",
+      "description": "Parse a CSS colour (hex, rgb, name) into its components.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/roman",
+      "description": "Convert an integer (1..3999) to Roman numerals.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/number-words",
+      "description": "Spell an integer (up to +/-2,000,000,000) in English words.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/mime",
+      "description": "Guess the MIME type of a file name or extension (None when unknown).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/hex",
+      "description": "Text to/from hex bytes (UTF-8).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/bytes",
+      "description": "Convert between a byte count and human sizes (KiB/MiB/...), both directions.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/duration",
+      "description": "Turn seconds into days/hours/minutes/seconds and a human phrase.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/csv",
+      "description": "Turn a JSON array of objects into CSV/TSV text (headers from the first row).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/timestamp",
+      "description": "Convert between unix epoch seconds and ISO-8601 (always UTC; auto-detects input).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/bool",
+      "description": "Parse human booleans (\"yes\", \"on\", \"1\", \"True\", ...) to true/false.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/round",
+      "description": "Round a number to given decimals, significant figures, or a multiple (exact decimal math).",
+      "cost": 1
+    },
+    {
+      "method": "GET",
+      "path": "/data/uuidv7",
+      "description": "Generate RFC 9562 UUIDv7s (time-ordered, good database keys).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/jwt",
+      "description": "Decode a JWT header and payload (no signature verification).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/distance",
+      "description": "Great-circle distance between two lat/lon points (haversine, km + miles).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/data/base85",
+      "description": "Base85 encode or decode text.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/stats",
+      "description": "Character, word and line counts plus sentence stats.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/keywords",
+      "description": "Top words by frequency (case-insensitive, basic stoplist).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/case",
+      "description": "Convert case: upper, lower, title, camel, snake, kebab.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/sentiment",
+      "description": "Lexicon-based sentiment score with a score, label and contributing words.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/regex",
+      "description": "Find all regex matches with their groups and surrounding context.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/lorem",
+      "description": "Generate Lorem Ipsum (sentences, paragraphs or words).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/diff",
+      "description": "Line diff between two texts with a similarity ratio.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/transliterate",
+      "description": "Transliterate Cyrillic script to Latin letters.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/phonetic",
+      "description": "Phonetic encoding of text (Metaphone family) for fuzzy comparison.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/titlecase",
+      "description": "Proper Title Case with small words lowercased (a, of, the, ...).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/text/unique",
+      "description": "Unique words with frequencies, sorted by count.",
+      "cost": 1
+    },
+    {
+      "method": "GET",
+      "path": "/id/uuid",
+      "description": "Generate 1..1000 random UUID v4 strings.",
+      "cost": 1
+    },
+    {
+      "method": "GET",
+      "path": "/id/token",
+      "description": "Random URL-safe tokens (secrets); length 8..128, n up to 1000.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/id/slug",
+      "description": "Turn text into a lowercase ASCII URL slug (dashes for runs of other characters).",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/id/password",
+      "description": "Generate strong passwords, each with >=1 char from every enabled class.",
+      "cost": 1
+    },
+    {
+      "method": "POST",
+      "path": "/id/nanoid",
+      "description": "Generate NanoID-style random IDs (default 21 chars, 64-char alphabet, optional custom alphabet).",
+      "cost": 1
+    }
+  ]
+}

@@ -1315,6 +1315,22 @@ a {
 .api-keyout { background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 10px; padding: 1rem; }
 .api-keyout p { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--text-primary); }
 .api-keyout code { display: block; background: #0a0a14; border-radius: 6px; padding: 0.7rem 0.9rem; font-family: 'Space Grotesk', monospace; font-size: 0.82rem; color: #a5f3fc; word-break: break-all; margin-bottom: 0.6rem; }
+/* Full endpoint reference (rendered by js/endpoints.js from data/endpoints.json) */
+.api-ref-wrap { margin-top: 3rem; }
+.api-ref-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--text-primary); margin-bottom: 0.4rem; }
+.api-ref-count { color: var(--accent-secondary); }
+.api-ref-lead { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin: 0 0 1.4rem; max-width: 70ch; }
+.api-ref-lead code { font-family: 'Space Grotesk', monospace; font-size: 0.85em; color: var(--accent-light); }
+.api-ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+.api-ref-h { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--text-primary); text-transform: capitalize; margin: 0 0 0.6rem; }
+.api-ref-n { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
+.api-ref-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.api-endpoint.ep { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0.75rem; }
+.api-endpoint.ep .path { font-size: 0.82rem; white-space: nowrap; }
+.api-endpoint.ep .ep-desc { color: var(--text-muted); font-size: 0.78rem; margin-left: 0; flex: 1 1 auto; min-width: 0; }
+.api-endpoint.ep .ep-cost { color: var(--accent-secondary); font-size: 0.72rem; white-space: nowrap; font-weight: 600; }
+.api-ref-fallback { color: var(--text-muted); font-size: 0.9rem; }
+@media (max-width: 820px) { .api-ref-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .api-buy-row { flex-direction: column; } }
 
 /* ===== Robot-type breadth (LitSim sim-to-real) ===== */

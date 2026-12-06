@@ -33,7 +33,7 @@ PAGES = [
          desc="A pay-as-you-go developer API for image, QR and data endpoints, paid desktop tools and licensable computer-vision software. Grab a free key and start calling in one click.",
          pagehero=("API, tools & software", "Stateless image, QR and data endpoints on pay-as-you-go credits, plus off-the-shelf tools and licensable computer-vision software."),
          sections=["api", "tools", "software", "oss"],
-         scripts=["qrcode", "js/research.js", "js/main.js"]),
+         scripts=["qrcode", "js/research.js", "js/endpoints.js", "js/main.js"]),
     dict(file="notes.html", nav="notes",
          title="Technical Notes — V-Scientific",
          desc="Short technical notes on AI and robotics: the maths and engineering behind the work, written out and rendered with real equations.",
