@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-Scientific — logo v2 (the Ignition V)</title>
+<style>
+  :root{--bg:#0b1020;--panel:#131a2e;--ink:#e8ecf7;--mut:#94a3b8;--line:#26304a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:28px 32px 8px}
+  h1{font-size:22px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--mut);font-size:14px;line-height:1.5;max-width:760px}
+  .grid{display:grid;gap:18px;padding:22px 32px 40px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:hidden}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut);margin:0 0 14px;font-weight:600}
+  .stage{display:flex;align-items:center;justify-content:center;min-height:190px;border-radius:10px}
+  .light{background:#fff}
+  .dark{background:#0f172a}
+  .brand{background:linear-gradient(135deg,#312e81,#4f46e5 55%,#0891b2)}
+  img{display:block;height:120px;width:auto;max-width:100%}
+  img.big{height:200px}
+  img.fav{height:32px;width:32px}
+  /* mock site header */
+  .mock{background:#0b1120;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .mockbar{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#0d1526;border-bottom:1px solid var(--line)}
+  .mockbar img{height:44px;width:auto}
+  .mocknav{display:flex;gap:20px;margin-left:auto;color:var(--mut);font-size:13px}
+  .mockbody{padding:22px 18px;color:var(--mut);font-size:14px;line-height:1.6}
+  .mockbody b{color:var(--ink)}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .cap{color:var(--mut);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>V-Scientific — logo, concept 2: “the Ignition V”</h1>
+  <p class="sub">Two circuit arms converge and spark a new idea at the apex — curiosity meeting robotics, igniting something that hasn’t been done. The stroke now runs a gradient (indigo → violet → cyan) instead of flat ink, the arm tips are live circuit nodes, and a 4-point spark sits where the arms meet. If this direction is right, I’ll wire it into the site header, favicon and og:image. If it’s wrong, tell me and I’ll push it a different way.</p>
+</header>
+<div class="grid">
+
+  <div class="card">
+    <h2>Icon — light</h2>
+    <div class="stage light"><img class="big" src="logo-icon.png" alt="V-Scientific icon, light"></div>
+  </div>
+
+  <div class="card">
+    <h2>Icon — dark</h2>
+    <div class="stage dark"><img class="big" src="logo-icon.png" alt="V-Scientific icon, dark"></div>
+  </div>
+
+  <div class="card">
+    <h2>Icon — on brand gradient</h2>
+    <div class="stage brand"><img class="big" src="logo-icon.png" alt="V-Scientific icon, brand"></div>
+  </div>
+
+  <div class="card">
+    <h2>Full lockup — light</h2>
+    <div class="stage light"><img src="logo-lockup.png" alt="V-Scientific wordmark, light"></div>
+  </div>
+
+  <div class="card">
+    <h2>Full lockup — dark</h2>
+    <div class="stage dark"><img src="logo-lockup-dark.png" alt="V-Scientific wordmark, dark"></div>
+  </div>
+
+  <div class="card">
+    <h2>Favicon &amp; small sizes</h2>
+    <div class="stage light" style="min-height:120px">
+      <div class="row">
+        <img class="fav" src="favicon-32.png" alt="32px">
+        <img src="logo-icon-64.png" style="height:64px" alt="64px">
+        <img src="logo-icon-256.png" style="height:256px" alt="256px">
+      </div>
+    </div>
+    <p class="cap">32 · 64 · 256 px. Check the spark and nodes still read at 32px.</p>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h2>In context — mock site header</h2>
+    <div class="mock">
+      <div class="mockbar">
+        <img src="logo-lockup-dark.png" alt="V-Scientific">
+        <div class="mocknav"><span>Work</span><span>Research</span><span>Services</span><span>Contact</span></div>
+      </div>
+      <div class="mockbody">
+        <b>V-Scientific</b> — independent AI &amp; robotics research. We build the new thing that hasn’t been done yet: autonomous manipulation, learning systems and software-as-a-service for clients with an idea worth implementing.
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

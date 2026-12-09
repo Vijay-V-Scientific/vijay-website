@@ -53,14 +53,22 @@ def img_bg_at(xy):
     return (10, 10, 22)
 
 L = 90
-grad_text((L, 150), "V-Scientific", 92, bold=True)
-d.text((L, 270), "AI & Robotics Engineering", font=font(40, True), fill=(241, 241, 247))
-d.text((L, 330), "Custom ML · Computer Vision · LLM Agents · Robotics", font=font(28), fill=(160, 160, 184))
-d.text((L, 388), "Fixed-price services, a developer API & ready-made tools.", font=font(26), fill=(160, 160, 184))
 
-# price badge pill
-d.rounded_rectangle([L, 470, L + 560, 540], radius=35, outline=(99, 102, 241), width=2)
-d.text((L + 30, 486), "MSc AI & Robotics (Commendation)  ·  vijay-v-scientific.com",
+# approved robot-hand V-sign mark, top-left
+import cairosvg
+mark = cairosvg.svg2png(bytestring=open("/home/vijay/projects/vijay-website/assets/logo/robot-hand-dark.svg","rb").read(),
+                        output_width=132, output_height=132)
+import io
+img.paste(Image.open(io.BytesIO(mark)), (L, 105))
+
+grad_text((L, 262), "V-Scientific", 92, bold=True)
+d.text((L, 382), "AI & Robotics Engineering", font=font(40, True), fill=(241, 241, 247))
+d.text((L, 442), "Custom ML · Computer Vision · LLM Agents · Robotics", font=font(28), fill=(160, 160, 184))
+d.text((L, 498), "Fixed-price services, a developer API & ready-made tools.", font=font(26), fill=(160, 160, 184))
+
+# credential badge pill
+d.rounded_rectangle([L, 552, L + 660, 612], radius=30, outline=(99, 102, 241), width=2)
+d.text((L + 28, 567), "MSc AI & Robotics (Commendation)  ·  very-scientific.com",
        font=font(22, True), fill=(129, 140, 248))
 
 img.save("/home/vijay/projects/vijay-website/assets/og.png")

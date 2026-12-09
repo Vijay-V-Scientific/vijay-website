@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+<defs>
+  <linearGradient id="vgrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6366F1"/>
+    <stop offset="0.5" stop-color="#8B5CF6"/>
+    <stop offset="1" stop-color="#22D3EE"/>
+  </linearGradient>
+</defs>
+    <!-- circuit arm tips -->
+    <line x1="30" y1="32" x2="20" y2="25" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+    <line x1="90" y1="32" x2="100" y2="25" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="19" cy="24" r="3.2" fill="#22D3EE"/>
+    <circle cx="101" cy="24" r="3.2" fill="#22D3EE"/>
+    <!-- the V: two converging arms -->
+    <path d="M30 32 L60 94 L90 32"
+          fill="none" stroke="url(#vgrad)" stroke-width="15"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- live nodes on the arm tips -->
+    <circle cx="30" cy="32" r="6.5" fill="#22D3EE"/>
+    <circle cx="90" cy="32" r="6.5" fill="#22D3EE"/>
+    <!-- the spark at the apex: a new idea igniting -->
+    <path d="M60 81 C62 89 66 92 73 94 C66 96 62 99 60 107
+             C58 99 54 96 47 94 C54 92 58 89 60 81 Z" fill="#22D3EE"/>
+    <circle cx="60" cy="94" r="2.6" fill="#A5F3FC"/>
+
+</svg>

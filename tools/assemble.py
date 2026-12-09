@@ -33,7 +33,7 @@ def nav_for(active):
     lis = "\n".join(items)
     return f'''    <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">V<span>.</span></a>
+            <a href="index.html" class="logo"><img src="assets/robot-hand-dark.svg" alt="V-Scientific" class="logo-mark">V<span>.</span>Scientific</a>
             <ul class="nav-links">
 {lis}
             </ul>
@@ -54,7 +54,7 @@ def pagehero_for(spec):
 FOOTER = '''    <footer class="footer">
         <div class="container">
             <div class="footer-top">
-                <a href="index.html" class="logo logo-lg">V-Scientific</a>
+                <a href="index.html" class="logo logo-lg"><img src="assets/robot-hand-dark.svg" alt="V-Scientific" class="logo-mark">V-Scientific</a>
                 <p class="footer-tag">AI &amp; Robotics Engineering — custom ML, computer vision, LLM agents, robotics &amp; a developer API. By Vijay Yadav.</p>
             </div>
             <div class="footer-bottom">

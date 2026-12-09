@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+<defs>
+  <linearGradient id="vgrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6366F1"/>
+    <stop offset="0.5" stop-color="#8B5CF6"/>
+    <stop offset="1" stop-color="#22D3EE"/>
+  </linearGradient>
+</defs><line x1="36" y1="84" x2="84" y2="84" stroke="#94A3B8" stroke-width="3" opacity="0.55" stroke-linecap="round"/><line x1="60" y1="30" x2="36" y2="84" stroke="url(#vgrad)" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="30" x2="84" y2="84" stroke="url(#vgrad)" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="84" r="6.5" fill="#94A3B8"/><circle cx="84" cy="84" r="6.5" fill="#94A3B8"/><circle cx="60" cy="30" r="15" fill="none" stroke="#22D3EE" stroke-width="2" opacity="0.35"/><circle cx="60" cy="30" r="8" fill="#22D3EE"/><circle cx="60" cy="30" r="3" fill="#FFFFFF"/></svg>

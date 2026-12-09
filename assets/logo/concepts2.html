@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-Scientific — concept round 2</title>
+<style>
+  :root{--ink:#0F172A;--grey:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter','Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);padding:40px 5vw 80px}
+  h1{font-size:26px;margin:0 0 6px}
+  p.sub{color:#64748b;margin:0 0 30px;font-size:15px;max-width:72ch;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:28px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{display:flex}
+  .stage>div{flex:1;display:flex;align-items:center;justify-content:center;padding:26px}
+  .stage .light{background:#fff}
+  .stage .dark{background:var(--ink)}
+  .stage .brand{background:linear-gradient(135deg,#6366F1,#22D3EE)}
+  .stage img{max-width:96px;height:96px;object-fit:contain}
+  .stage .dark img,.stage .brand img{filter:brightness(0) invert(1) saturate(3) hue-rotate(0)}
+  .meta{padding:16px 18px;border-top:1px solid var(--line)}
+  .meta h2{margin:0 0 4px;font-size:15px}
+  .meta p{margin:0;color:#64748b;font-size:13px;line-height:1.5}
+  .lock{padding:0 18px 20px}
+  .lock img{width:100%;max-width:340px;display:block}
+  .tint{filter:brightness(0) invert(1) saturate(3)}
+</style>
+</head>
+<body>
+<h1>V-Scientific — three new directions</h1>
+<p class="sub">No letters this round. Each mark is built from a different shape language and points at a different facet of what you do: pushing past what's been done, extracting a result no one else can see, and the moment where things change. Each shows on light, dark and brand colour, with the full wordmark and a 24&nbsp;px app-icon test below.</p>
+<div class="grid">
+
+  <div class="card">
+    <div class="stage"><div class="light"><img src="s1.png"></div><div class="dark"><img class="tint" src="s1.png"></div><div class="brand"><img class="tint" src="s1.png"></div></div>
+    <div class="meta"><h2>S1 · Breaking the frontier</h2><p>A line that breaks through a faint dashed limit and peaks above it. Pushing past what has already been done.</p></div>
+    <div class="lock"><img src="s1l.png"></div>
+    <div class="lock" style="display:flex;align-items:center;gap:10px;padding-bottom:22px"><img class="tint" src="s1.png" style="width:24px;height:24px;max-width:none"><span style="font-size:12px;color:#64748b">24 px app icon</span></div>
+  </div>
+
+  <div class="card">
+    <div class="stage"><div class="light"><img src="s2.png"></div><div class="dark"><img class="tint" src="s2.png"></div><div class="brand"><img class="tint" src="s2.png"></div></div>
+    <div class="meta"><h2>S2 · Signal in the noise</h2><p>A field of faint noise with one clean spike emerging. We extract the result no one else can see.</p></div>
+    <div class="lock"><img src="s2l.png"></div>
+    <div class="lock" style="display:flex;align-items:center;gap:10px;padding-bottom:22px"><img class="tint" src="s2.png" style="width:24px;height:24px;max-width:none"><span style="font-size:12px;color:#64748b">24 px app icon</span></div>
+  </div>
+
+  <div class="card">
+    <div class="stage"><div class="light"><img src="s3.png"></div><div class="dark"><img class="tint" src="s3.png"></div><div class="brand"><img class="tint" src="s3.png"></div></div>
+    <div class="meta"><h2>S3 · The threshold</h2><p>A step function: flat, then a sharp jump to a higher state. A phase change — the exact point where things change.</p></div>
+    <div class="lock"><img src="s3l.png"></div>
+    <div class="lock" style="display:flex;align-items:center;gap:10px;padding-bottom:22px"><img class="tint" src="s3.png" style="width:24px;height:24px;max-width:none"><span style="font-size:12px;color:#64748b">24 px app icon</span></div>
+  </div>
+
+</div>
+</body>
+</html>

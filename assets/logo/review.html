@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>V-Scientific — final logo review</title>
+<style>
+ body{font-family:Inter,system-ui,sans-serif;background:#f1f5f9;margin:0;padding:40px;color:#0f172a}
+ h1{font-size:26px;margin:0 0 6px}.sub{color:#64748b;margin:0 0 30px}
+ h2{font-size:16px;margin:34px 0 12px;color:#334155}
+ .row{display:flex;gap:14px;flex-wrap:wrap}
+ .card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+ .tile{border-radius:12px;display:flex;align-items:center;justify-content:center;min-width:190px;min-height:190px}
+ .dark{background:linear-gradient(135deg,#0f172a,#312e81)} .light{background:#fff;border:1px solid #e2e8f0}
+ .art{width:120px;height:120px}.art svg{width:100%;height:100%}
+ .lockup{display:flex;align-items:center;gap:12px}
+ .lockup .art{width:40px;height:40px}
+ .wm{display:flex;flex-direction:column}.wm b{font-size:19px;letter-spacing:.2px}
+ .wm small{font-size:8.5px;letter-spacing:2.6px;color:#a5b4fc}
+ .light .wm small{color:#6366F1}
+ .fav{display:flex;align-items:flex-end;gap:22px}
+ .fav img{display:block}.cap{font-size:11px;color:#94a3b8;text-align:center;margin-top:8px}
+</style></head><body>
+<h1>V-Scientific — final logo review</h1>
+<p class="sub">The robotic hand giving the V-sign, in both forms. Dark form is for the site header / dark backgrounds; light form is for white sections.</p>
+
+<h2>Mark</h2>
+<div class="row">
+  <div class="card"><div class="tile dark"><div class="art" id="d"></div></div></div>
+  <div class="card"><div class="tile light"><div class="art" id="l"></div></div></div>
+</div>
+
+<h2>Wordmark lockup</h2>
+<div class="row">
+  <div class="card"><div class="tile dark"><div class="lockup"><div class="art" id="d2"></div>
+    <div class="wm"><b>V-Scientific</b><small>AI · ROBOTICS · RESEARCH</small></div></div></div></div>
+  <div class="card"><div class="tile light"><div class="lockup"><div class="art" id="l2"></div>
+    <div class="wm"><b>V-Scientific</b><small>AI · ROBOTICS · RESEARCH</small></div></div></div></div>
+</div>
+
+<h2>Favicon / app icon (on its dark tile)</h2>
+<div class="card"><div class="fav">
+  <div><img src="favicon-16.png" width="16" height="16"><div class="cap">16px</div></div>
+  <div><img src="favicon-32.png" width="32" height="32"><div class="cap">32px</div></div>
+  <div><img src="favicon-192.png" width="72" height="72"><div class="cap">192px</div></div>
+  <div><img src="apple-touch-icon-180.png" width="120" height="120"><div class="cap">180px touch</div></div>
+</div></div>
+
+<script>
+fetch('robot-hand-dark.svg').then(r=>r.text()).then(t=>{document.getElementById('d').innerHTML=t;document.getElementById('d2').innerHTML=t;});
+fetch('robot-hand-light.svg').then(r=>r.text()).then(t=>{document.getElementById('l').innerHTML=t;document.getElementById('l2').innerHTML=t;});
+</script>
+</body></html>
