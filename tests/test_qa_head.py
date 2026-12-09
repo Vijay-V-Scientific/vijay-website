@@ -14,7 +14,7 @@ GOOD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta property="og:title" content="t"><meta property="og:description" content="d">
 <meta property="og:image" content="i.png"><meta name="twitter:card" content="summary">
 <meta name="viewport" content="width=device-width">
-<link rel="canonical" href="https://vijay-v-scientific.com/">
+<link rel="canonical" href="https://very-scientific.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Vijay"}</script>
 </head><body><h1>One heading</h1></body></html>"""
 
@@ -55,8 +55,8 @@ class TestHead(unittest.TestCase):
         self.assertIn("h1-count", codes(GOOD.replace("<h1>One heading</h1>", "")))
 
     def test_http_canonical_is_flagged(self):
-        self.assertIn("canonical", codes(GOOD.replace("https://vijay-v-scientific.com/",
- "http://vijay-v-scientific.com/")))
+        self.assertIn("canonical", codes(GOOD.replace("https://very-scientific.com/",
+ "http://very-scientific.com/")))
 
 
 class TestStructured(unittest.TestCase):

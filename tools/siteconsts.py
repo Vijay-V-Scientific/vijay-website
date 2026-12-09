@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "tools" / "onepage.source.html"
-BASE = "https://vijay-v-scientific.com"
+BASE = "https://very-scientific.com"
 
 # ---- head links shared by every page-----
 HEAD_LINKS = '''    <meta charset="UTF-8">
@@ -24,13 +24,13 @@ JSONLD = '''    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
-        {"@type": "Person", "name": "Vijay Yadav", "url": "https://vijay-v-scientific.com/",
+        {"@type": "Person", "name": "Vijay Yadav", "url": "https://very-scientific.com/",
          "jobTitle": "AI & Robotics Engineer", "email": "vijay.v.scientific@gmail.com",
          "knowsAbout": ["Machine Learning", "Computer Vision", "Large Language Models", "Robotics", "Reinforcement Learning", "Software as a Service"],
          "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Hertfordshire"}},
         {"@type": "ProfessionalService", "name": "V-Scientific — AI & Robotics Engineering",
          "brand": {"@type": "Brand", "name": "V-Scientific"}, "founder": "Vijay Yadav",
-         "url": "https://vijay-v-scientific.com/", "email": "vijay.v.scientific@gmail.com",
+         "url": "https://very-scientific.com/", "email": "vijay.v.scientific@gmail.com",
          "priceRange": "£££", "areaServed": "Worldwide",
          "description": "Fixed-price AI, machine learning, computer vision, LLM agent and robotics engineering services, plus a developer API, paid tools and licensable software."}
       ]

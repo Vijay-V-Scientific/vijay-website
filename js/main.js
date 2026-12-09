@@ -177,7 +177,7 @@ document.querySelectorAll('.buy').forEach((a) => {
 
 // ===== Live QR demo - calls the real V-Scientific API, falls back to local lib =====
 (function () {
-    const API = 'https://api.vijay-v-scientific.com/qr/generate';
+    const API = 'https://api.very-scientific.com/qr/generate';
     const btn = document.getElementById('qr-make');
     const input = document.getElementById('qr-input');
     const preview = document.getElementById('qr-preview');
@@ -260,7 +260,7 @@ document.querySelectorAll('.buy').forEach((a) => {
     btn.disabled = true;
     btn.textContent = 'Issuing…';
     try {
-      const r = await fetch('https://api.vijay-v-scientific.com/key', {
+      const r = await fetch('https://api.very-scientific.com/key', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({})

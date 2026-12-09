@@ -39,7 +39,7 @@ def build_doc(live, fetched_utc):
 def main():
     req = urllib.request.Request(URL, headers={
         "Accept": "application/vnd.github+json",
-        "User-Agent": "vijay-v-scientific site feed",
+        "User-Agent": "very-scientific site feed",
     })
     with urllib.request.urlopen(req, timeout=30) as r:
         live = json.load(r)

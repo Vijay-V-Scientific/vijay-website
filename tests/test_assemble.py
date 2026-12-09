@@ -21,8 +21,8 @@ def sections():
 
 class TestAssemble(unittest.TestCase):
     def test_canonical_is_per_page(self):
-        self.assertIn('href="https://vijay-v-scientific.com/demo.html"', head_for(spec()))
-        self.assertIn('href="https://vijay-v-scientific.com/">',
+        self.assertIn('href="https://very-scientific.com/demo.html"', head_for(spec()))
+        self.assertIn('href="https://very-scientific.com/">',
                       head_for(spec(file="index.html")))
 
     def test_nav_marks_exactly_one_active(self):

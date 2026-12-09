@@ -52,7 +52,7 @@
       'credit-based pay-as-you-go. Each takes an <code>x-api-key</code> header ' +
       'and is stateless — GET for small inputs, POST with a form body for ' +
       'files or text. Full parameter reference: ' +
-      '<code>https://api.vijay-v-scientific.com/docs</code> (live, generated ' +
+      '<code>https://api.very-scientific.com/docs</code> (live, generated ' +
       'from the same code).</p>' +
       '<div class="api-ref-grid">' + groups.map(groupHTML).join("") + '</div>';
   }
@@ -68,7 +68,7 @@
     }).catch(function (e) {
       grid.innerHTML = '<p class="api-ref-fallback">Endpoint list unavailable right now ' +
         '(' + esc(e.message) + "). See the live docs at " +
-        'https://api.vijay-v-scientific.com/docs.</p>';
+        'https://api.very-scientific.com/docs.</p>';
     });
   }
 

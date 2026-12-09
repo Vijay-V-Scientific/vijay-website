@@ -15,7 +15,7 @@ PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta property="og:title" content="t"><meta property="og:description" content="d">
 <meta property="og:image" content="i.png"><meta name="twitter:card" content="summary">
 <meta name="viewport" content="width=device-width">
-<link rel="canonical" href="https://vijay-v-scientific.com/">
+<link rel="canonical" href="https://very-scientific.com/">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person"}</script>
 </head><body><nav><a href="#top">x</a></nav><div id="top"><h1>P</h1>
