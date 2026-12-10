@@ -149,7 +149,7 @@ a {
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--gradient-1);
+    background: var(--accent);
     transition: width 0.3s;
 }
 
@@ -159,6 +159,11 @@ a {
 
 .nav-links a:hover::after {
     width: 100%;
+}
+
+/* Secondary links are desktop-hidden; revealed only in the mobile menu */
+.nav-links .nav-secondary {
+    display: none;
 }
 
 .nav-toggle {
@@ -218,10 +223,9 @@ a {
 .hero-title {
     font-size: clamp(3rem, 8vw, 5.5rem);
     font-weight: 700;
-    background: var(--gradient-2);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
     margin-bottom: 1rem;
 }
 
@@ -252,46 +256,88 @@ a {
     max-width: 46ch;
 }
 
-.orb {
-    position: relative;
-    width: 100%;
-    height: 100%;
+.hero-visual {
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 320px;
 }
 
-.orb::before {
-    content: '';
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, var(--accent-light), var(--accent) 40%, transparent 70%);
-    filter: blur(2px);
-    animation: orbFloat 8s ease-in-out infinite;
-    box-shadow: 0 0 80px var(--accent-glow);
+.result-card {
+    width: 100%;
+    max-width: 430px;
+    background: linear-gradient(180deg, rgba(20,20,34,0.92), rgba(12,12,22,0.92));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    overflow: hidden;
+    font-size: 0.9rem;
 }
+.result-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+}
+.result-traffic { display: flex; gap: 6px; }
+.result-traffic i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a52; }
+.result-traffic i:first-child { background: #ff5f57; }
+.result-traffic i:nth-child(2) { background: #febc2e; }
+.result-traffic i:last-child { background: #28c840; }
+.result-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; color: var(--text-muted); }
+.result-body {
+    margin: 0;
+    padding: 1rem 1.1rem 1.15rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    white-space: pre;
+    overflow-x: auto;
+}
+.result-body .c { color: var(--text-muted); }
+.result-body .ok { color: #34d399; }
+.result-body .dim { color: var(--text-muted); }
+.result-body .sep { color: var(--text-muted); }
+.result-body .hl { color: var(--accent-light); font-weight: 600; }
+.result-body .strike { color: var(--text-muted); text-decoration: line-through; }
+.result-foot {
+    display: flex;
+    padding: 0.7rem 1.1rem;
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+}
+.result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+}
+.result-badge i { color: #34d399; font-style: normal; }
 
-.orb::after {
-    content: '';
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    border: 1px solid rgba(99, 102, 241, 0.3);
-    animation: orbRotate 20s linear infinite;
-}
+/* line-icon helper (replaces emoji) */
+.ic { display: inline-block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.12em; }
 
-@keyframes orbFloat {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-25px) scale(1.05); }
+/* nav CTA */
+.nav-cta {
+    margin-left: 1rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff !important;
+    background: var(--accent);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.55rem 1rem;
+    transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
 }
-
-@keyframes orbRotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
+.nav-cta::after { display: none; }
+.nav-cta:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(99,102,241,0.35); color: #fff !important; }
 
 .scroll-indicator {
     position: absolute;
@@ -332,14 +378,15 @@ a {
 }
 
 .btn-primary {
-    background: var(--gradient-1);
+    background: var(--accent);
     color: white;
-    box-shadow: 0 4px 25px var(--accent-glow);
+    box-shadow: 0 2px 14px rgba(99, 102, 241, 0.28);
 }
 
 .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 35px var(--accent-glow);
+    transform: translateY(-2px);
+    background: var(--accent-light);
+    box-shadow: 0 6px 22px rgba(99, 102, 241, 0.4);
 }
 
 .btn-secondary {
@@ -392,10 +439,7 @@ a {
 .stat h4 {
     font-size: 1.3rem;
     margin-bottom: 0.3rem;
-    background: var(--gradient-2);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
 }
 
 .stat p {
@@ -847,7 +891,13 @@ a {
     }
 
     .hero-visual {
-        display: none;
+        display: flex;
+        justify-content: center;
+        min-height: 0;
+    }
+
+    .result-card {
+        max-width: 100%;
     }
 
     .hero-description {
@@ -904,6 +954,17 @@ a {
 
     .nav-links.active {
         right: 0;
+    }
+
+    .nav-links .nav-secondary {
+        display: list-item;
+    }
+
+    .nav-links .nav-secondary-first {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        width: 70%;
     }
 
     .section {
@@ -1804,12 +1865,9 @@ a {
     font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 700;
     line-height: 1.1;
+    letter-spacing: -0.01em;
     margin: 0 0 1rem;
-    background: var(--gradient-1);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--text-primary);
 }
 .pagehead-sub {
     font-size: 1.1rem;

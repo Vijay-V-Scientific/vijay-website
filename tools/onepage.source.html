@@ -73,17 +73,18 @@
         <div class="nav-container">
             <a href="#home" class="logo"><img src="assets/robot-hand-dark.svg" alt="V-Scientific logo" class="logo-mark">V<span>.</span>Scientific</a>
             <ul class="nav-links">
-                <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#showcase" class="nav-link">Work</a></li>
-                <li><a href="#benchmark" class="nav-link">Benchmarks</a></li>
-                <li><a href="#viewer" class="nav-link">Robots</a></li>
-                <li><a href="#playground" class="nav-link">Playground</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
                 <li><a href="#pricing" class="nav-link">Pricing</a></li>
                 <li><a href="#api" class="nav-link">API</a></li>
-                <li><a href="#tools" class="nav-link">Tools</a></li>
-                <li><a href="#software" class="nav-link">Software</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-cta">Start a project</a></li>
+                <li class="nav-secondary nav-secondary-first"><a href="#benchmark" class="nav-link">Benchmarks</a></li>
+                <li class="nav-secondary"><a href="#viewer" class="nav-link">Robots</a></li>
+                <li class="nav-secondary"><a href="#playground" class="nav-link">Playground</a></li>
+                <li class="nav-secondary"><a href="#tools" class="nav-link">Tools</a></li>
+                <li class="nav-secondary"><a href="#software" class="nav-link">Software</a></li>
+                <li class="nav-secondary"><a href="#home" class="nav-link">Home</a></li>
             </ul>
             <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
                 <span></span><span></span><span></span>
@@ -112,7 +113,24 @@
                 <p class="hero-micro">Not sure it's feasible? The £250 review gets you a straight answer — and comes off any build you commission.</p>
             </div>
             <div class="hero-visual">
-                <div class="orb"></div>
+                <div class="result-card" role="img" aria-label="Benchmark result: a UR5e arm reaches its target in all 16 randomised hardware worlds, median error 2.2 millimetres">
+                    <div class="result-head">
+                        <span class="result-traffic"><i></i><i></i><i></i></span>
+                        <span class="result-title">sim_to_real.py — ur5e</span>
+                    </div>
+                    <pre class="result-body"><span class="c">$ litsim eval --arm ur5e --worlds 16 --hardware</span>
+world 01   <span class="ok">✓</span>   1.9 mm
+world 02   <span class="ok">✓</span>   2.4 mm
+world 03   <span class="ok">✓</span>   3.0 mm
+<span class="dim">… 13 more, all converged</span>
+<span class="sep">─────────────────────────────</span>
+<span class="hl">16 / 16</span> reached target
+median <span class="hl">2.2 mm</span>   worst <span class="hl">3.0 mm</span>
+open-loop was <span class="strike">202 mm</span></pre>
+                    <div class="result-foot">
+                        <span class="result-badge"><i class="ok">✓</i> verified on real hardware</span>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="scroll-indicator"><span></span></div>
@@ -156,10 +174,10 @@
                     </div>
                 </div>
                 <div class="about-cards">
-                    <div class="cap-card"><div class="cap-icon">🧠</div><h4>Machine Learning</h4><p>Custom models, training pipelines, evaluation.</p></div>
-                    <div class="cap-card"><div class="cap-icon">👁️</div><h4>Computer Vision</h4><p>Detection, segmentation, measurement, OCR.</p></div>
-                    <div class="cap-card"><div class="cap-icon">💬</div><h4>NLP &amp; LLMs</h4><p>Agents, RAG, fine-tuning, chat systems.</p></div>
-                    <div class="cap-card"><div class="cap-icon">🤖</div><h4>Robotics</h4><p>Perception, control, autonomy, simulation.</p></div>
+                    <div class="cap-card"><div class="cap-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><circle cx="5" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/><path d="M6.3 7.1 10.3 10.7M17.7 7.1 13.7 10.7M6.3 16.9 10.3 13.3M17.7 16.9 13.7 13.3"/></svg></div><h4>Machine Learning</h4><p>Custom models, training pipelines, evaluation.</p></div>
+                    <div class="cap-card"><div class="cap-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></div><h4>Computer Vision</h4><p>Detection, segmentation, measurement, OCR.</p></div>
+                    <div class="cap-card"><div class="cap-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5A1.5 1.5 0 0 1 6 5h12a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18 16h-7l-4.5 3.6V16H6a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></div><h4>NLP &amp; LLMs</h4><p>Agents, RAG, fine-tuning, chat systems.</p></div>
+                    <div class="cap-card"><div class="cap-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10.5" rx="2.5"/><path d="M12 8.5V5.5"/><circle cx="12" cy="4.3" r="1.3"/><circle cx="9.4" cy="13.5" r="1.1"/><circle cx="14.6" cy="13.5" r="1.1"/><path d="M9.5 16.6h5"/></svg></div><h4>Robotics</h4><p>Perception, control, autonomy, simulation.</p></div>
                 </div>
             </div>
         </div>
@@ -222,35 +240,35 @@
 
             <div class="rt-grid">
                 <div class="rt-card">
-                    <div class="rt-icon">🦾</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.5v-6.3a2.4 2.4 0 0 1 2.4-2.4H10l6-5 2.6 3-5.6 5.2a2.2 2.2 0 0 0-.7 1.6v3.9"/><circle cx="18" cy="7.4" r="1.2"/><path d="M4 20.5h7"/></svg></div>
                     <h4>Manipulator arm</h4>
                     <p class="rt-model">UR5e / Franka Panda · 6–7&nbsp;DOF</p>
                     <p class="rt-task">Pick &amp; place under mass, gain, damping and motor-lag randomisation. The open loop misses by ~20&nbsp;cm; LitSim's closed loop lands on target.</p>
                     <span class="rt-badge">16/16 · worst 3.0&nbsp;mm</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🐕</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.5h17v2.3h-17z"/><path d="M5.6 15.5v2.7M9 15.5v2.7M15 15.5v2.7M18.4 15.5v2.7"/><path d="M20 12.8l1.6-1.7"/></svg></div>
                     <h4>Quadruped</h4>
                     <p class="rt-model">Unitree Go2 · 12&nbsp;actuated legs</p>
                     <p class="rt-task">Hold a standing crouch against ±20% mass, gain, damping and timestep, plus latency, lag, noise and bias on the encoders.</p>
                     <span class="rt-badge">16/16 · worst 7.3&nbsp;mm</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🛸</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M10.8 10.8 6.3 6.3M13.2 10.8 17.7 6.3M10.8 13.2 6.3 17.7M13.2 13.2 17.7 17.7"/><circle cx="5.6" cy="5.6" r="1.7"/><circle cx="18.4" cy="5.6" r="1.7"/><circle cx="5.6" cy="18.4" r="1.7"/><circle cx="18.4" cy="18.4" r="1.7"/></svg></div>
                     <h4>Quadrotor</h4>
                     <p class="rt-model">Skydio X2 · free-flying 6-DOF</p>
                     <p class="rt-task">Hover and reject a wind gust through quaternion attitude control and rotor-mixer allocation. Open-loop loses metres of height; LitSim holds position and stays level.</p>
                     <span class="rt-badge">16/16 · holds hover</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🤖</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 6.3v7.2M7 9.2h10M12 13.5 8.6 21M12 13.5 15.4 21"/></svg></div>
                     <h4>Humanoid</h4>
                     <p class="rt-model">Unitree G1 · 29&nbsp;DOF, bipedal</p>
                     <p class="rt-task">Hold the standing stance. A naive arm-style joint PD topples it every time; gravity feedforward through the rigid braced legs keeps it up on every randomised world.</p>
                     <span class="rt-badge">17/17 stance held</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🧭</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M15.4 8.6 12.9 13l-4.3 2.4L11 11z"/></svg></div>
                     <h4>Autonomous rover</h4>
                     <p class="rt-model">Differential-drive + LIDAR</p>
                     <p class="rt-task">Map, patrol, then dock onto a target after a 13&nbsp;s patrol over randomised wheel dynamics. Dead-reckoning drifts past tolerance; LIDAR localisation returns to within 15&nbsp;cm.</p>
@@ -318,7 +336,7 @@
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-number">01</div>
-                    <div class="service-icon">⚡</div>
+                    <div class="service-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10.5H13z"/></svg></div>
                     <h4>Rapid AI Prototype</h4>
                     <p>A working proof-of-concept of your AI idea in 1–2 weeks, so you can demo it and decide whether to invest.</p>
                     <ul class="service-includes">
@@ -333,7 +351,7 @@
                 </div>
                 <div class="service-card">
                     <div class="service-number">02</div>
-                    <div class="service-icon">🧠</div>
+                    <div class="service-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><circle cx="5" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/><path d="M6.3 7.1 10.3 10.7M17.7 7.1 13.7 10.7M6.3 16.9 10.3 13.3M17.7 16.9 13.7 13.3"/></svg></div>
                     <h4>Custom ML Model</h4>
                     <p>A trained, evaluated model for your data — classification, forecasting, or prediction — packaged as an API or a file you own.</p>
                     <ul class="service-includes">
@@ -348,7 +366,7 @@
                 </div>
                 <div class="service-card">
                     <div class="service-number">03</div>
-                    <div class="service-icon">👁️</div>
+                    <div class="service-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
                     <h4>Computer Vision System</h4>
                     <p>Count, detect, measure or read things from camera images or video — quality inspection, traffic, safety, inventory.</p>
                     <ul class="service-includes">
@@ -363,7 +381,7 @@
                 </div>
                 <div class="service-card">
                     <div class="service-number">04</div>
-                    <div class="service-icon">💬</div>
+                    <div class="service-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5A1.5 1.5 0 0 1 6 5h12a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18 16h-7l-4.5 3.6V16H6a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></div>
                     <h4>LLM / RAG Agent</h4>
                     <p>A chat assistant that answers from your own documents, or an AI agent that automates a task using the latest language models.</p>
                     <ul class="service-includes">
@@ -378,7 +396,7 @@
                 </div>
                 <div class="service-card">
                     <div class="service-number">05</div>
-                    <div class="service-icon">🤖</div>
+                    <div class="service-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10.5" rx="2.5"/><path d="M12 8.5V5.5"/><circle cx="12" cy="4.3" r="1.3"/><circle cx="9.4" cy="13.5" r="1.1"/><circle cx="14.6" cy="13.5" r="1.1"/><path d="M9.5 16.6h5"/></svg></div>
                     <h4>Robotics Prototype</h4>
                     <p>Sensing, planning and control for a physical or simulated robot — bring a machine to life or validate it in simulation first.</p>
                     <ul class="service-includes">
@@ -393,7 +411,7 @@
                 </div>
                 <div class="service-card">
                     <div class="service-number">06</div>
-                    <div class="service-icon">🔧</div>
+                    <div class="service-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
                     <h4>AI Feasibility Review</h4>
                     <p>Not sure an AI idea is worth building? Get a written, honest answer in days — what's possible, what it'll cost, and the plan. The fee is credited toward any build you commission.</p>
                     <ul class="service-includes">
@@ -541,7 +559,7 @@ curl -X POST https://api.very-scientific.com/qr/generate \
             <p class="section-lead">Small, sharp utilities that solve one annoying job really well. Buy once, download instantly, run offline. Built and tested by me.</p>
             <div class="tools-grid">
                 <div class="tool-card">
-                    <div class="tool-icon">🖼️</div>
+                    <div class="tool-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 4.5-4.5 4 3.5 3.5-3 4.5 4"/></svg></div>
                     <h4>ImagePack</h4>
                     <p class="tool-tagline">Batch-process thousands of images in one command.</p>
                     <ul class="price-list">
@@ -558,7 +576,7 @@ curl -X POST https://api.very-scientific.com/qr/generate \
                     <p class="tool-meta">Python CLI · full source included · MIT you own it</p>
                 </div>
                 <div class="tool-card">
-                    <div class="tool-icon">🧹</div>
+                    <div class="tool-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M7 4v4M17 4v4"/><path d="M8 8h8v3l-1.2 8.2a1 1 0 0 1-1 .8H10.2a1 1 0 0 1-1-.8L8 11z"/><path d="M10 13h4"/></svg></div>
                     <h4>DataClean</h4>
                     <p class="tool-tagline">Turn a messy CSV into a clean one in one command.</p>
                     <ul class="price-list">
@@ -586,7 +604,7 @@ curl -X POST https://api.very-scientific.com/qr/generate \
             <p class="section-lead">Production-grade components you install on your own servers, with the full source. No usage limits, no vendor lock-in.</p>
             <div class="software-card">
                 <div class="software-info">
-                    <div class="tool-icon">🎯</div>
+                    <div class="tool-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.2"/></svg></div>
                     <h4>VisionPipeline — object counting microservice</h4>
                     <p>Give it a photo, it counts and measures the objects in it — parts on a line, cells under a microscope, coins, plates, products on a shelf. No training, no GPU. Ships as a Python library <em>and</em> a REST API you deploy anywhere.</p>
                     <ul class="price-list">
@@ -607,7 +625,7 @@ curl -X POST https://api.very-scientific.com/qr/generate \
             </div>
             <div class="software-card">
                 <div class="software-info">
-                    <div class="tool-icon">🤖</div>
+                    <div class="tool-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10.5" rx="2.5"/><path d="M12 8.5V5.5"/><circle cx="12" cy="4.3" r="1.3"/><circle cx="9.4" cy="13.5" r="1.1"/><circle cx="14.6" cy="13.5" r="1.1"/><path d="M9.5 16.6h5"/></svg></div>
                     <h4>LitSim — Robot Simulation &amp; Sim-to-Real</h4>
                     <p>My own robot-simulation engine, built from scratch on MuJoCo: physics, control, a hardware bridge and domain randomisation in one small package. Design a controller once, then run it unchanged on real, unseen hardware — proven below, not promised.</p>
                     <ul class="price-list">

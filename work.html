@@ -120,35 +120,35 @@
 
             <div class="rt-grid">
                 <div class="rt-card">
-                    <div class="rt-icon">🦾</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.5v-6.3a2.4 2.4 0 0 1 2.4-2.4H10l6-5 2.6 3-5.6 5.2a2.2 2.2 0 0 0-.7 1.6v3.9"/><circle cx="18" cy="7.4" r="1.2"/><path d="M4 20.5h7"/></svg></div>
                     <h4>Manipulator arm</h4>
                     <p class="rt-model">UR5e / Franka Panda · 6–7&nbsp;DOF</p>
                     <p class="rt-task">Pick &amp; place under mass, gain, damping and motor-lag randomisation. The open loop misses by ~20&nbsp;cm; LitSim's closed loop lands on target.</p>
                     <span class="rt-badge">16/16 · worst 3.0&nbsp;mm</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🐕</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.5h17v2.3h-17z"/><path d="M5.6 15.5v2.7M9 15.5v2.7M15 15.5v2.7M18.4 15.5v2.7"/><path d="M20 12.8l1.6-1.7"/></svg></div>
                     <h4>Quadruped</h4>
                     <p class="rt-model">Unitree Go2 · 12&nbsp;actuated legs</p>
                     <p class="rt-task">Hold a standing crouch against ±20% mass, gain, damping and timestep, plus latency, lag, noise and bias on the encoders.</p>
                     <span class="rt-badge">16/16 · worst 7.3&nbsp;mm</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🛸</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M10.8 10.8 6.3 6.3M13.2 10.8 17.7 6.3M10.8 13.2 6.3 17.7M13.2 13.2 17.7 17.7"/><circle cx="5.6" cy="5.6" r="1.7"/><circle cx="18.4" cy="5.6" r="1.7"/><circle cx="5.6" cy="18.4" r="1.7"/><circle cx="18.4" cy="18.4" r="1.7"/></svg></div>
                     <h4>Quadrotor</h4>
                     <p class="rt-model">Skydio X2 · free-flying 6-DOF</p>
                     <p class="rt-task">Hover and reject a wind gust through quaternion attitude control and rotor-mixer allocation. Open-loop loses metres of height; LitSim holds position and stays level.</p>
                     <span class="rt-badge">16/16 · holds hover</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🤖</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 6.3v7.2M7 9.2h10M12 13.5 8.6 21M12 13.5 15.4 21"/></svg></div>
                     <h4>Humanoid</h4>
                     <p class="rt-model">Unitree G1 · 29&nbsp;DOF, bipedal</p>
                     <p class="rt-task">Hold the standing stance. A naive arm-style joint PD topples it every time; gravity feedforward through the rigid braced legs keeps it up on every randomised world.</p>
                     <span class="rt-badge">17/17 stance held</span>
                 </div>
                 <div class="rt-card">
-                    <div class="rt-icon">🧭</div>
+                    <div class="rt-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M15.4 8.6 12.9 13l-4.3 2.4L11 11z"/></svg></div>
                     <h4>Autonomous rover</h4>
                     <p class="rt-model">Differential-drive + LIDAR</p>
                     <p class="rt-task">Map, patrol, then dock onto a target after a 13&nbsp;s patrol over randomised wheel dynamics. Dead-reckoning drifts past tolerance; LIDAR localisation returns to within 15&nbsp;cm.</p>
