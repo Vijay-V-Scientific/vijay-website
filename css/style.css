@@ -21,6 +21,7 @@
     --card-border: rgba(255, 255, 255, 0.06);
     --gradient-1: linear-gradient(135deg, #6366f1, #06b6d4);
     --gradient-2: linear-gradient(135deg, #818cf8, #22d3ee);
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
 html {
@@ -30,7 +31,11 @@ html {
 
 body {
     font-family: 'Inter', sans-serif;
-    background: var(--bg-primary);
+    background-color: var(--bg-primary);
+    background-image:
+        linear-gradient(rgba(129, 140, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(129, 140, 248, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
     color: var(--text-primary);
     line-height: 1.7;
     overflow-x: hidden;
@@ -58,12 +63,25 @@ a {
 }
 
 .section-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
     color: var(--accent-light);
-    margin-bottom: 1rem;
+    margin-bottom: 1.4rem;
+    display: inline-block;
+    position: relative;
+    padding-left: 2.2rem;
+}
+.section-label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 1.4rem;
+    height: 1px;
+    background: var(--accent);
 }
 
 .section-title {
@@ -135,8 +153,11 @@ a {
 }
 
 .nav-links a {
-    font-size: 0.92rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
     font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
     color: var(--text-secondary);
     position: relative;
     transition: color 0.3s;
@@ -148,8 +169,8 @@ a {
     bottom: -6px;
     left: 0;
     width: 0;
-    height: 2px;
-    background: var(--accent);
+    height: 1px;
+    background: var(--accent-light);
     transition: width 0.3s;
 }
 
@@ -370,8 +391,11 @@ a {
     display: inline-block;
     padding: 0.9rem 2rem;
     border-radius: 8px;
+    font-family: var(--font-mono);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border: none;
@@ -1027,13 +1051,16 @@ a {
     gap: 2px;
 }
 .trust-item strong {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-mono);
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
 }
 .trust-item span {
     color: var(--text-muted);
-    font-size: 0.82rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    font-size: 0.7rem;
 }
 
 /* Service card additions */
@@ -1092,6 +1119,10 @@ a {
     position: relative;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
+.price-card::before,
+.price-card::after { content: ""; position: absolute; width: 18px; height: 18px; transition: border-color 0.4s; }
+.price-card::before { top: 10px; left: 10px; border-top: 1.5px solid rgba(129,140,248,0.35); border-left: 1.5px solid rgba(129,140,248,0.35); }
+.price-card::after { bottom: 10px; right: 10px; border-bottom: 1.5px solid rgba(129,140,248,0.35); border-right: 1.5px solid rgba(129,140,248,0.35); }
 .price-card:hover {
     transform: translateY(-8px);
     border-color: rgba(99, 102, 241, 0.4);
@@ -1197,7 +1228,11 @@ a {
 
 /* Tools */
 .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-.tool-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 2rem 1.8rem; display: flex; flex-direction: column; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.tool-card { position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 2rem 1.8rem; display: flex; flex-direction: column; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.tool-card::before { content: ""; position: absolute; top: 10px; left: 10px; width: 18px; height: 18px; border-top: 1.5px solid rgba(129,140,248,0.35); border-left: 1.5px solid rgba(129,140,248,0.35); transition: border-color 0.4s; }
+.tool-card::after { content: ""; position: absolute; bottom: 10px; right: 10px; width: 18px; height: 18px; border-bottom: 1.5px solid rgba(129,140,248,0.35); border-right: 1.5px solid rgba(129,140,248,0.35); transition: border-color 0.4s; }
+.tool-card:hover::before { border-color: rgba(129,140,248,0.8); }
+.tool-card:hover::after { border-color: rgba(129,140,248,0.8); }
 .tool-card:hover { transform: translateY(-8px); border-color: rgba(6, 182, 212, 0.4); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
 .tool-icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
 .tool-card h4 { font-size: 1.3rem; margin-bottom: 0.4rem; }
@@ -1213,8 +1248,8 @@ a {
 .trust { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-secondary); }
 .trust-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 1.6rem 2rem; }
 .trust-item { text-align: center; display: flex; flex-direction: column; gap: 2px; }
-.trust-item strong { font-family: 'Space Grotesk', sans-serif; color: var(--text-primary); font-size: 1rem; }
-.trust-item span { color: var(--text-muted); font-size: 0.82rem; }
+.trust-item strong { font-family: var(--font-mono); color: var(--text-primary); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.trust-item span { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; font-size: 0.7rem; }
 
 /* Service card additions */
 .service-includes { list-style: none; margin: 1.1rem 0 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -1410,7 +1445,9 @@ a {
 
 /* ===== Robot-type breadth (LitSim sim-to-real) ===== */
 .rt-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(232px,1fr)); gap:1.2rem; margin-top:2.2rem; }
-.rt-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:14px; padding:1.6rem; transition:all .3s; display:flex; flex-direction:column; gap:.55rem; }
+.rt-card { position:relative; background:var(--card-bg); border:1px solid var(--card-border); border-radius:14px; padding:1.6rem; transition:all .3s; display:flex; flex-direction:column; gap:.55rem; }
+.rt-card::before { content:""; position:absolute; top:8px; left:8px; width:16px; height:16px; border-top:1.5px solid rgba(129,140,248,0.3); border-left:1.5px solid rgba(129,140,248,0.3); transition:border-color .3s; }
+.rt-card:hover::before { border-color:rgba(129,140,248,0.8); }
 .rt-card:hover { border-color:var(--accent); background:rgba(99,102,241,0.05); transform:translateY(-6px); }
 .rt-icon { font-size:1.9rem; width:52px; height:52px; display:flex; align-items:center; justify-content:center; background:rgba(99,102,241,0.1); border-radius:12px; }
 .rt-card h4 { font-size:1.05rem; margin-top:.2rem; }
@@ -1429,16 +1466,23 @@ a {
     margin-bottom: 3rem;
 }
 .bench-card {
+    position: relative;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 1.5rem;
     transition: all 0.3s;
 }
+.bench-card::before,
+.bench-card::after { content: ""; position: absolute; width: 16px; height: 16px; transition: border-color 0.3s; }
+.bench-card::before { top: 8px; left: 8px; border-top: 1.5px solid rgba(129,140,248,0.35); border-left: 1.5px solid rgba(129,140,248,0.35); }
+.bench-card::after { bottom: 8px; right: 8px; border-bottom: 1.5px solid rgba(129,140,248,0.35); border-right: 1.5px solid rgba(129,140,248,0.35); }
 .bench-card:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
 }
+.bench-card:hover::before,
+.bench-card:hover::after { border-color: rgba(129,140,248,0.8); }
 .bench-card-head {
     display: flex;
     justify-content: space-between;
@@ -1482,7 +1526,8 @@ a {
 .bench-bar-open { background: linear-gradient(90deg, #ef4444, #f87171); }
 .bench-bar-closed { background: var(--gradient-1); }
 .bench-bar-value {
-    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
     color: var(--text-primary);
     min-width: 64px;
@@ -1525,7 +1570,8 @@ a {
 .bench-speed td { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .bench-speed tr:last-child td { border-bottom: none; }
 .bench-stamp {
-    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     color: var(--text-muted);
     margin-top: 0.5rem;
 }
@@ -1538,7 +1584,7 @@ a {
     gap: 1rem;
     margin-bottom: 1rem;
 }
-.gh-card {
+.gh-card { position:relative;
     display: block;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -1546,11 +1592,17 @@ a {
     padding: 1.25rem;
     transition: all 0.3s;
 }
+.gh-card::before,
+.gh-card::after { content: ""; position: absolute; width: 16px; height: 16px; transition: border-color 0.3s; }
+.gh-card::before { top: 8px; left: 8px; border-top: 1.5px solid rgba(129,140,248,0.35); border-left: 1.5px solid rgba(129,140,248,0.35); }
+.gh-card::after { bottom: 8px; right: 8px; border-bottom: 1.5px solid rgba(129,140,248,0.35); border-right: 1.5px solid rgba(129,140,248,0.35); }
 .gh-card:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
     background: rgba(99, 102, 241, 0.06);
 }
+.gh-card:hover::before,
+.gh-card:hover::after { border-color: rgba(129,140,248,0.8); }
 .gh-name {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
@@ -1585,10 +1637,21 @@ a {
     gap: 1.5rem;
 }
 .note {
+    position: relative;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 1.75rem 2rem;
+}
+.note::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 16px;
+    height: 16px;
+    border-top: 1.5px solid rgba(129, 140, 248, 0.3);
+    border-left: 1.5px solid rgba(129, 140, 248, 0.3);
 }
 .note-when {
     font-size: 0.72rem;
@@ -1860,6 +1923,13 @@ a {
     border-bottom: 1px solid var(--border);
 }
 .pagehead .container { display: block; }
+.pagehead-path {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-light);
+    margin: 0 0 1rem;
+    letter-spacing: 0.5px;
+}
 .pagehead-title {
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(2rem, 5vw, 3.2rem);

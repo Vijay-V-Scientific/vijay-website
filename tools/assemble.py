@@ -46,7 +46,9 @@ def nav_for(active):
 
 def pagehero_for(spec):
     title, sub = spec["pagehero"]
+    path = spec["file"]
     return (f'    <section class="pagehead"><div class="container">'
+            f'<p class="pagehead-path">~/vijay-v-scientific/{path}</p>'
             f'<h1 class="pagehead-title">{title}</h1>'
             f'<p class="pagehead-sub">{sub}</p></div></section>')
 
